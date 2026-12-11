@@ -11,3 +11,4 @@ This release builds on v1.0.0 and adds the first-launch onboarding, swipe to del
 
 - **Main screen layout**: the mode panel (stopwatch/timer selector) is anchored to the top of the screen and never moves; the REC badge now appears below the whole panel during recording, so nothing shifts when a recording starts.
 - **History**: deleting a session no longer crashes the app (the list rebuild happens outside the touch/draw pass); a single session can be deleted by timestamp.
+- **Smaller APK**: a stray unused illustration (~6 MB) was removed from the package, shrinking the download by about a third.

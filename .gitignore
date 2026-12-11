@@ -24,3 +24,7 @@ __pycache__/
 
 # Temporary files
 *.tmp
+
+# Large source assets (e.g. the original stickman illustration): never commit
+# them, only the compressed per-density copies in app/src/main/res/drawable-*/stickman.png
+app/src/main/assets/stickman.png
