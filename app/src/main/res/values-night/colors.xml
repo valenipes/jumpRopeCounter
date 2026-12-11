@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme-adaptive colors: dark variant (used in night mode) -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#C8C8D6</color>
+    <color name="muted_text">#8B8B9E</color>
+    <color name="bg_surface">#0D0D18</color>
+    <color name="grad_start">#1A1A2E</color>
+    <color name="grad_center">#16162A</color>
+    <color name="grad_end">#0D0D18</color>
+    <color name="card_bg">#1A1A2E</color>
+    <color name="card_stroke">#2A2A3E</color>
+    <color name="item_bg">#252535</color>
+</resources>

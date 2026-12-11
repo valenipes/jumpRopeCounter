@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Manual calibration" page: the sliders of the counting parameters
+     dei salti (titolo + valore + descrizione costruiti in Kotlin). -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/appBackground">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <!-- The parameter rows (title + slider + description) are
+             costruite in Kotlin da ManualCalibrationFragment. -->
+        <LinearLayout
+            android:id="@+id/advanced_settings_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp" />
+    </ScrollView>
+</FrameLayout>

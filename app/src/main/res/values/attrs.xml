@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Attributi personalizzati del tema: ogni tema (base chiaro/scuro e
+         dinamico Android 12+) li mappa a colori concreti. Layout e codice
+         Kotlin referenziano sempre questi attributi, mai hex hard-coded. -->
+    <declare-styleable name="AppThemeAttrs">
+        <attr name="appAccent" format="color" />
+        <attr name="appOnAccent" format="color" />
+        <attr name="appTextPrimary" format="color" />
+        <attr name="appTextSecondary" format="color" />
+        <attr name="appMutedText" format="color" />
+        <attr name="appSurface" format="color" />
+        <attr name="appCardBg" format="color" />
+        <attr name="appCardStroke" format="color" />
+        <attr name="appItemBg" format="color" />
+        <attr name="appBackground" format="reference|color" />
+        <attr name="appSuccess" format="color" />
+        <attr name="appError" format="color" />
+    </declare-styleable>
+</resources>

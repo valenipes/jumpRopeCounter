@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Calibration" page: 3 test recordings with expected results
+     noti; l'app calcola automaticamente i parametri di conteggio ottimali. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/appBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="32dp">
+
+        <!-- Introductory card: explanation of the 3 tests -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/history_item_bg"
+            android:backgroundTint="?attr/appItemBg"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/calib_intro"
+                android:textColor="?attr/appTextPrimary"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Container of the 3 test cards (built in Kotlin) -->
+        <LinearLayout
+            android:id="@+id/calib_tests_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <!-- Button to compute the parameters (enabled when all tests are recorded) -->
+        <Button
+            android:id="@+id/calib_run_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:enabled="false"
+            android:text="@string/calib_run" />
+
+        <!-- Button to reset all tests (also before the computation) -->
+        <Button
+            android:id="@+id/calib_reset_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:text="@string/calib_again" />
+
+        <!-- Results container (filled in Kotlin after the calibration) -->
+        <LinearLayout
+            android:id="@+id/calib_result_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+</ScrollView>

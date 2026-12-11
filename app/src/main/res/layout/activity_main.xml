@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vertical root: the topbar lives OUTSIDE the DrawerLayout, so the
+     pannello laterale non la copre mai; il drawer scorre sotto la topbar -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Fixed topbar: hamburger + centered title -->
+    <LinearLayout
+        android:id="@+id/topbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="?attr/appSurface"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Menu button (hamburger) -->
+        <ImageButton
+            android:id="@+id/menu_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/menu"
+            android:scaleType="center"
+            android:src="@drawable/ic_hamburger"
+            android:tint="?attr/appAccent" />
+
+        <!-- Page title (set by the active fragment) -->
+        <TextView
+            android:id="@+id/topbar_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/app_name"
+            android:textColor="?attr/appTextPrimary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Symmetric spacing to really center the title -->
+        <View
+            android:layout_width="56dp"
+            android:layout_height="0dp" />
+
+    </LinearLayout>
+
+    <!-- Content + drawer under the topbar -->
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Main content (fragment) -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/nav_host_container"
+            android:name="com.jumpropecounter.MainFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Side panel: starts under the topbar, covers only the content -->
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/navigation_view"
+            android:layout_width="240dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:background="?attr/appSurface"
+            android:elevation="12dp"
+            app:itemIconTint="?attr/appAccent"
+            app:itemTextColor="?attr/appTextSecondary"
+            app:itemTextAppearance="@style/DrawerMenuItem"
+            app:menu="@menu/drawer_menu" />
+
+    </androidx.drawerlayout.widget.DrawerLayout>
+
+</LinearLayout>

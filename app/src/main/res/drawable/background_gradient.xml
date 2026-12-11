@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background gradient: follows the theme palette (and, with the dynamic theme,
+     the colors of the phone wallpaper). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="?android:attr/colorBackground"
+        android:centerColor="?attr/appCardBg"
+        android:endColor="?android:attr/colorBackground"
+        android:type="linear" />
+</shape>

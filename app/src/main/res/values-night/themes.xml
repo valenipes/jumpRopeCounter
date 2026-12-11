@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Night variant of the base theme: nothing needs to be redefined,
+         because the theme attributes (values/themes.xml) reference
+         colors that adapt automatically via values-night/colors.xml. -->
+</resources>

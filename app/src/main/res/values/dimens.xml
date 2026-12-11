@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="status_bar_height">24dp</dimen>
+    <!-- Impostazioni avanzate: spaziature delle righe dei parametri -->
+    <dimen name="adv_param_padding">16dp</dimen>
+    <dimen name="adv_param_margin">12dp</dimen>
+    <dimen name="adv_param_margin_start">16dp</dimen>
+    <dimen name="adv_param_margin_end">16dp</dimen>
+</resources>

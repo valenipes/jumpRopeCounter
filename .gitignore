@@ -1,0 +1,23 @@
+# test/prototypes folder (WAV, notebooks, Python analysis scripts) — excluded from the repository
+test/*
+
+# Local configuration files (contain paths specific to your environment)
+local.properties
+
+# Signing credentials for the official channel (never commit!)
+app/keystore.properties
+
+# Build folders
+.gradle/
+build/
+.ipynb_checkpoints/
+__pycache__/
+
+# IDE configuration (Android Studio / IntelliJ): machine-specific,
+# may contain personal paths
+.idea/
+*.iml
+.kotlin/
+
+# Temporary files
+*.tmp

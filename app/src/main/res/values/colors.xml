@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="blue">#3F51B5</color>
+    <color name="accent">#A29BFE</color>
+    <color name="accent_dark">#6C5CE7</color>
+    <color name="record_red">#FF6B6B</color>
+    <color name="success_green">#55EFC4</color>
+
+    <!-- Colori adattivi al tema (qui la variante chiara; la notte sta in values-night) -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#4A4A5A</color>
+    <color name="muted_text">#6E6E7E</color>
+    <color name="bg_surface">#F4F4FB</color>
+    <color name="grad_start">#F8F8FF</color>
+    <color name="grad_center">#EDEDF9</color>
+    <color name="grad_end">#E4E4F3</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#D9D9E6</color>
+    <color name="item_bg">#F0F0F8</color>
+
+    <!-- Colore di sfondo dell'icona adattiva (estratto dal logo) -->
+    <color name="ic_launcher_background">#87CEEB</color>
+</resources>

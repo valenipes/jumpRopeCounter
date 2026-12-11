@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/appBackground">
+
+    <!-- Recording indicator (red dot + text) -->
+    <LinearLayout
+        android:id="@+id/recording_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/recording_indicator_dot"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@drawable/indicator_bg" />
+
+        <TextView
+            android:id="@+id/recording_badge_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/status_recording"
+            android:textColor="@color/record_red"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Status text in the center: "Jumping…" during recording,
+         "Elaborando l'audio…" durante l'analisi e infine il numero di salti
+         (dimensione ingrandita in Kotlin al termine della sessione) -->
+    <TextView
+        android:id="@+id/jump_status_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingHorizontal="24dp"
+        android:text="@string/status_idle"
+        android:textColor="?attr/appTextPrimary"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.42" />
+
+    <!-- Mode panel: choice between stopwatch and timer, at the TOP (anchored
+         the REC badge, which is hidden during recording, so the
+         panel never overlaps the jump number). Below the selector
+         the timer duration appears (clickable to change it) when the
+         timer mode is active. -->
+    <LinearLayout
+        android:id="@+id/mode_panel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/recording_badge">
+
+        <LinearLayout
+            android:id="@+id/mode_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/mode_timer_button"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@null"
+                android:minWidth="120dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/mode_timer"
+                android:textAllCaps="false"
+                android:textColor="?attr/appMutedText"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/mode_stopwatch_button"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@null"
+                android:minWidth="120dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/mode_stopwatch"
+                android:textAllCaps="false"
+                android:textColor="?attr/appMutedText"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Timer duration: visible only in timer mode, clickable
+             per selezionarla -->
+        <TextView
+            android:id="@+id/timer_duration_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/timer_duration_desc"
+            android:text="01:00"
+            android:textColor="?attr/appTextSecondary"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Status / result -->
+    <TextView
+        android:id="@+id/status_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="@string/status_idle"
+        android:textColor="?attr/appMutedText"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/mic_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Microphone/stop button -->
+    <ImageButton
+        android:id="@+id/mic_button"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginBottom="56dp"
+        android:background="@drawable/mic_button_bg"
+        android:contentDescription="@string/microphone_button_desc"
+        android:elevation="8dp"
+        android:scaleType="center"
+        android:src="@android:drawable/ic_media_play"
+        android:tint="?attr/appOnAccent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

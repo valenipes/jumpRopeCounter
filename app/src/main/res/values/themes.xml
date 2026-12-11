@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema base dell'app.
+         Gli attributi personalizzati app* (defs in values/attrs.xml) sono un
+         livello di indirezione verso gli attributi Material3: così il tema
+         dinamico del telefono (applicato a runtime da MainActivity tramite
+         DynamicColors, su Android 12+) sovrascrive automaticamente anche i
+         colori dell'app. Sotto Android 12 vale la palette definita qui. -->
+    <style name="Base.Theme.JumpRopeCounter" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Palette originale dell'app (usata nei temi forzato scuro/chiaro) -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorPrimaryContainer">@color/accent_dark</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorTertiary">@color/success_green</item>
+        <item name="colorOnTertiary">@color/black</item>
+        <item name="colorError">@color/record_red</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="android:colorBackground">@color/bg_surface</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/item_bg</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/card_stroke</item>
+        <item name="colorOutlineVariant">@color/card_stroke</item>
+        <item name="colorSurfaceContainer">@color/card_bg</item>
+        <item name="colorSurfaceContainerHighest">@color/item_bg</item>
+
+        <!-- Attributi personalizzati: indirezione verso Material3 -->
+        <item name="appAccent">?attr/colorPrimary</item>
+        <item name="appOnAccent">?attr/colorOnPrimary</item>
+        <item name="appTextPrimary">?attr/colorOnSurface</item>
+        <item name="appTextSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="appMutedText">?attr/colorOnSurfaceVariant</item>
+        <item name="appSurface">?android:attr/colorBackground</item>
+        <item name="appCardBg">?attr/colorSurfaceContainer</item>
+        <item name="appCardStroke">?attr/colorOutlineVariant</item>
+        <item name="appItemBg">?attr/colorSurfaceContainerHighest</item>
+        <item name="appBackground">@drawable/background_gradient</item>
+        <item name="appSuccess">?attr/colorTertiary</item>
+        <item name="appError">?attr/colorError</item>
+    </style>
+
+    <style name="Theme.JumpRopeCounter" parent="Base.Theme.JumpRopeCounter" />
+
+    <style name="DrawerMenuItem" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

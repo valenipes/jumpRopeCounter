@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calibration icon: adjustment slider (Calibration page) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,17h2v-2H3v2zm0,4h2v-2H3v2zm0,-8h2v-2H3v2zm12,-8h2v2h-2V5zm0,4h2v2h-2V7zm0,4h2v2h-2v-2zm0,4h2v2h-2v-2zm6,-12h-8v2h8V5zm-8,4h8v2h-8V7zm8,4h-8v2h8v-2zm-8,4h8v2h-8v-2z" />
+</vector>
