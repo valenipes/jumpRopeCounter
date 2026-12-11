@@ -57,17 +57,23 @@ jobs:
             echo "Using release notes from $NOTES_FILE"
             # The body is passed as a multiline output (softprops/action-gh-release
             # has no body_path input; its 'body' input accepts newlines).
-            # NOTE: "body<<EOF" must not be echoed (the shell would eat the
-            # delimiter before it reaches GITHUB_OUTPUT), so it is written
-            # with cat and the file content is appended right after it
+            # The heredoc delimiter must be on a line of its own: if the notes
+            # file does not end with a newline, "EOF" would be glued to the
+            # last line ("Matching delimiter not found") and the output
+            # parsing would fail. So we echo a newline after the file content
+            # (harmless trailing blank line) and use a unique delimiter.
+            DELIM="RELEASE_NOTES_EOF_$(date +%s)_$$"
             {
-              printf 'body<<EOF\n'
+              echo "body<<${DELIM}"
               cat "$NOTES_FILE"
-              printf 'EOF\n'
+              echo
+              echo "${DELIM}"
             } >> "$GITHUB_OUTPUT"
+            # Notes file found: do not ask for the auto-generated changelog
+            echo "has_notes=true" >> "$GITHUB_OUTPUT"
           else
             echo "No $NOTES_FILE found: using the auto-generated changelog"
-            echo "body=" >> "$GITHUB_OUTPUT"
+            echo "has_notes=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Create GitHub Release
@@ -77,9 +83,15 @@ jobs:
           draft: false
           # Pre-release if the tag contains a suffix (v1.0.0-beta.1, v1.0.0-rc.2, ...)
           prerelease: ${{ contains(github.ref_name, '-') }}
+          # Only the files of this release are uploaded: the `apk/` folder
+          # must contain only the current version's artifacts (older versions
+          # are removed from the repository before tagging).
           files: |
             apk/*.apk
             apk/RELEASE_NOTES_*.md
-          # Release notes file content (empty -> auto-generated changelog)
+          # Release notes file content (set only when the file exists)
           body: ${{ steps.notes.outputs.body }}
-          generate_release_notes: true
+          # Auto-generated changelog between tags, used ONLY when no
+          # RELEASE_NOTES_v<version>.md file exists (otherwise the explicit
+          # body above would be overridden by the generated notes)
+          generate_release_notes: ${{ steps.notes.outputs.has_notes == 'false' }}
