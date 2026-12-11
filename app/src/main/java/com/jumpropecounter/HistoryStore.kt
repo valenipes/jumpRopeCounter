@@ -87,6 +87,23 @@ object HistoryStore {
         }
     }
 
+    /** Deletes a single session identified by its timestamp. */
+    fun deleteSession(context: Context, timestamp: Long) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val remaining = loadSessions(context).filter { it.timestamp != timestamp }
+
+        val jsonArray = JSONArray()
+        for (s in remaining) {
+            val obj = JSONObject()
+            obj.put("timestamp", s.timestamp)
+            obj.put("jumps", s.jumps)
+            obj.put("durationMs", s.durationMs)
+            jsonArray.put(obj)
+        }
+
+        prefs.edit().putString(KEY_SESSIONS, jsonArray.toString()).apply()
+    }
+
     fun clearAll(context: Context) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit().remove(KEY_SESSIONS).apply()

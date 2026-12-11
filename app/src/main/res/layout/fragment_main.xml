@@ -7,7 +7,9 @@
     android:layout_height="match_parent"
     android:background="?attr/appBackground">
 
-    <!-- Recording indicator (red dot + text) -->
+    <!-- Recording indicator (red dot + text): it is shown BELOW the mode
+         panel (it is hidden outside recording, so it never moves the panel
+         when it appears at the start of a recording) -->
     <LinearLayout
         android:id="@+id/recording_badge"
         android:layout_width="wrap_content"
@@ -18,7 +20,7 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/mode_panel">
 
         <View
             android:id="@+id/recording_indicator_dot"
@@ -57,10 +59,10 @@
         app:layout_constraintVertical_bias="0.42" />
 
     <!-- Mode panel: choice between stopwatch and timer, at the TOP (anchored
-         the REC badge, which is hidden during recording, so the
-         panel never overlaps the jump number). Below the selector
-         the timer duration appears (clickable to change it) when the
-         timer mode is active. -->
+         to the parent, so it never moves). Below the selector the timer
+         duration appears (clickable to change it) when the timer mode is
+         active; the REC badge appears below the whole panel during
+         recording. -->
     <LinearLayout
         android:id="@+id/mode_panel"
         android:layout_width="wrap_content"
@@ -70,7 +72,7 @@
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/recording_badge">
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:id="@+id/mode_switch"

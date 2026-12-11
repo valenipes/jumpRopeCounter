@@ -9,7 +9,7 @@ Android app for counting rope jumps through microphone.
 - **Counting**: analysis at the end of the recording (high-pass filter, noise-adaptive threshold, refractory period from autocorrelation, weak-jump recovery). Details in the [Detection logic](#detection-logic) section.
 - **Modes**: stopwatch (manual stop) or timer (auto stop when the chosen time expires).
 - **Statistics**: 3 charts of the trend over time — jumps, jump time, speed — with record and totals.
-- **History**: sessions saved (jumps, date, duration, speed), with a configurable limit ("Sessions to remember", default 100, or "Never delete") and a "Clear history" action.
+- **History**: sessions saved (jumps, date, duration, speed), with a configurable limit ("Sessions to remember", default 100, or "Never delete"), a "Clear history" action and **swipe to delete**: swipe an entry sideways to reveal the trash icon and release past the threshold to delete just that session.
 - **Calibration**: 3 guided test recordings with known results automatically compute the best parameters for your environment (see the [Calibration](#calibration) section).
 - **Themes**: system default (phone's dynamic palette on Android 12+), dark and light. Colors come from theme attributes, never hard-coded.
 - **15 languages**: Italian, English, Spanish, 中文, हिन्दी, العربية, French, Russian, Portuguese, 日本語, German, Korean, Turkish, Polish, Dutch. Default is "system": the app follows the phone's language. 
