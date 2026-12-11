@@ -9,6 +9,11 @@ name: Release
 #   cp app/build/outputs/apk/stable/release/app-stable-release.apk apk/
 #   git add apk/ && git commit && git push && git push origin v<versionName>
 #
+# If a file `apk/RELEASE_NOTES_v<versionName>.md` exists, its content is used
+# as the release body (otherwise the workflow falls back to the auto-generated
+# changelog between tags). The file is uploaded as an asset too, so it is
+# downloadable from the release page.
+#
 # Rule: a tag name containing a hyphen after "v" (beta, rc, alpha, ...) is
 # automatically marked as a GitHub pre-release; all other tags are stable.
 
@@ -44,6 +49,18 @@ jobs:
             exit 1
           fi
 
+      - name: Release notes body
+        id: notes
+        run: |
+          NOTES_FILE="apk/RELEASE_NOTES_${{ github.ref_name }}.md"
+          if [ -f "$NOTES_FILE" ]; then
+            echo "Using release notes from $NOTES_FILE"
+            echo "body_path=$NOTES_FILE" >> "$GITHUB_OUTPUT"
+          else
+            echo "No $NOTES_FILE found: using the auto-generated changelog"
+            echo "body_path=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -51,5 +68,9 @@ jobs:
           draft: false
           # Pre-release if the tag contains a suffix (v1.0.0-beta.1, v1.0.0-rc.2, ...)
           prerelease: ${{ contains(github.ref_name, '-') }}
-          files: apk/*.apk
+          files: |
+            apk/*.apk
+            apk/RELEASE_NOTES_*.md
+          body_path: ${{ steps.notes.outputs.body_path }}
+          # Only used when body_path is empty (no RELEASE_NOTES file)
           generate_release_notes: true
