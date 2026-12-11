@@ -1,7 +1,13 @@
 name: Release
 
-# Publishes an APK as a GitHub Release whenever a tag "v<version>" is pushed
-# (e.g. "v1.0.0" for a stable release, "v1.0.0-beta.1" for a pre-release).
+# Publishes the APKs already present in the repository (folder `apk/`) as a
+# GitHub Release whenever a tag "v<version>" is pushed (e.g. "v1.0.0" for a
+# stable release, "v1.0.0-beta.1" for a pre-release).
+#
+# The APKs must be committed by hand into the `apk/` folder BEFORE pushing the
+# tag (the workflow does not build them):
+#   cp app/build/outputs/apk/stable/release/app-stable-release.apk apk/
+#   git add apk/ && git commit && git push && git push origin v<versionName>
 #
 # Rule: a tag name containing a hyphen after "v" (beta, rc, alpha, ...) is
 # automatically marked as a GitHub pre-release; all other tags are stable.
@@ -30,13 +36,13 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build official channel APK (stable flavor, release build type)
-        run: ./gradlew assembleStableRelease
-
-      - name: Rename APK
+      - name: Check that APKs are present in the repository
         run: |
-          mkdir -p out
-          cp app/build/outputs/apk/stable/release/app-stable-release.apk "out/jumpropecounter-${{ github.ref_name }}.apk"
+          if [ -z "$(find apk -maxdepth 1 -type f \( -name '*.apk' -o -name '*.aab' \) 2>/dev/null)" ]; then
+            echo "Error: no APK/AAB files found in the 'apk/' folder."
+            echo "Commit the release artifacts into 'apk/' before pushing the tag."
+            exit 1
+          fi
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -45,5 +51,5 @@ jobs:
           draft: false
           # Pre-release if the tag contains a suffix (v1.0.0-beta.1, v1.0.0-rc.2, ...)
           prerelease: ${{ contains(github.ref_name, '-') }}
-          files: out/*.apk
+          files: apk/*.apk
           generate_release_notes: true
