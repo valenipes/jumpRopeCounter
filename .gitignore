@@ -7,6 +7,9 @@ local.properties
 # Signing credentials for the official channel (never commit!)
 app/keystore.properties
 
+# The signing keystore itself (contains the private key; never commit!)
+release.keystore
+
 # Build folders
 .gradle/
 build/
