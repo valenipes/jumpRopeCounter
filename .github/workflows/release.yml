@@ -49,16 +49,20 @@ jobs:
             exit 1
           fi
 
-      - name: Release notes body
+      - name: Read release notes
         id: notes
         run: |
           NOTES_FILE="apk/RELEASE_NOTES_${{ github.ref_name }}.md"
           if [ -f "$NOTES_FILE" ]; then
             echo "Using release notes from $NOTES_FILE"
-            echo "body_path=$NOTES_FILE" >> "$GITHUB_OUTPUT"
+            # The body is passed as a multiline output (softprops/action-gh-release
+            # has no body_path input; its 'body' input accepts newlines)
+            echo "body<<EOF" >> "$GITHUB_OUTPUT"
+            cat "$NOTES_FILE" >> "$GITHUB_OUTPUT"
+            echo "EOF" >> "$GITHUB_OUTPUT"
           else
             echo "No $NOTES_FILE found: using the auto-generated changelog"
-            echo "body_path=" >> "$GITHUB_OUTPUT"
+            echo "body=" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Create GitHub Release
@@ -71,6 +75,6 @@ jobs:
           files: |
             apk/*.apk
             apk/RELEASE_NOTES_*.md
-          body_path: ${{ steps.notes.outputs.body_path }}
-          # Only used when body_path is empty (no RELEASE_NOTES file)
+          # Release notes file content (empty -> auto-generated changelog)
+          body: ${{ steps.notes.outputs.body }}
           generate_release_notes: true
