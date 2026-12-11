@@ -14,7 +14,7 @@
     <string name="history_jumps">%d जंप</string>
     <string name="history_duration">में %s</string>
     <string name="history_speed">%d जंप/मिनट</string>
-    <string name="history_summary">%d सत्र · कुल %d जंप</string>
+    <string name="history_summary">%1$d सत्र · कुल %2$d जंप</string>
     <string name="nav_main">रिकॉर्डिंग</string>
     <string name="nav_history">इतिहास</string>
     <string name="nav_settings">सेटिंग्स</string>
@@ -101,4 +101,12 @@
     <string name="history_clear_confirm_message">यह क्रिया सभी सहेजित सत्रों को हटा देगी और इसे वापस नहीं लिया जा सकता। कैलिब्रेशन सेटिंग्स प्रभावित नहीं होतीं।</string>
     <string name="history_clear_confirm_yes">मिटाएँ</string>
     <string name="history_cleared_toast">इतिहास मिटा दिया गया</string>
+    <string name="welcome_title">Jump Rope Counter में आपका स्वागत है</string>
+    <string name="welcome_text">यह ऐप पूरी तरह से ऑफ़लाइन काम करता है: इंटरनेट की आवश्यकता नहीं है। सभी रिकॉर्डिंग, आंकड़े और सेटिंग्स केवल इस डिवाइस पर सहेजी जाती हैं।</string>
+    <string name="welcome_next">आगे</string>
+    <string name="welcome_get_started">शुरू करें</string>
+    <string name="welcome_distance_image">Illustration of the recommended distance</string>
+    <string name="welcome_title_distance">Position the phone correctly</string>
+    <string name="welcome_text_distance">यह ऐप रस्सी और आपके कूदने की आवाज रिकॉर्ड करके काम करता है। सर्वोत्तम परिणाम के लिए फोन को अपने से लगभग 50 सेमी दूर रखें।</string>
+    <string name="welcome_skip">स्किप</string>
 </resources>

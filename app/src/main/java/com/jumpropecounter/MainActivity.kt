@@ -58,6 +58,13 @@ class MainActivity : AppCompatActivity() {
 
         val navigationView = findViewById<NavigationView>(R.id.navigation_view)
 
+        // First launch: show the onboarding intro page instead of the main page
+        if (!OnboardingManager.isShown(this)) {
+            supportFragmentManager.commit {
+                replace(R.id.nav_host_container, OnboardingFragment())
+            }
+        }
+
         navigationView.setNavigationItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_main -> openMain()
@@ -70,6 +77,12 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
+        requestMicPermission()
+    }
+
+    /** Requests the microphone permission (called on start, or right after
+     *  the onboarding ends so it is not interrupted by the intro page). */
+    fun requestMicPermission() {
         ActivityCompat.requestPermissions(
             this,
             arrayOf(Manifest.permission.RECORD_AUDIO),
@@ -87,7 +100,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Opens the main page (recording). */
-    private fun openMain() {
+    fun openMain() {
         supportFragmentManager.commit {
             replace(R.id.nav_host_container, MainFragment())
         }

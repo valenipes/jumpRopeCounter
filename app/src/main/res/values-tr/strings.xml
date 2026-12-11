@@ -14,7 +14,7 @@ Zıplamaya başla!</string>
     <string name="history_jumps">%d zıplama</string>
     <string name="history_duration">%s içinde</string>
     <string name="history_speed">dakikada %d zıplama</string>
-    <string name="history_summary">%d oturum · toplam %d zıplama</string>
+    <string name="history_summary">%1$d oturum · toplam %2$d zıplama</string>
     <string name="nav_main">Kayıt</string>
     <string name="nav_history">Geçmiş</string>
     <string name="nav_settings">Ayarlar</string>
@@ -101,4 +101,12 @@ Zıplamaya başla!</string>
     <string name="history_clear_confirm_message">Bu işlem kaydedilen tüm oturumları siler ve geri alınamaz. Kalibrasyon ayarları etkilenmez.</string>
     <string name="history_clear_confirm_yes">Temizle</string>
     <string name="history_cleared_toast">Geçmiş temizlendi</string>
+    <string name="welcome_title">Jump Rope Counter\'a hoş geldiniz</string>
+    <string name="welcome_text">Bu uygulama tamamen çevrimdışı çalışır: internet bağlantısı gerekmez. Tüm kayıtlar, istatistikler ve ayarlar yalnızca bu cihazda saklanır.</string>
+    <string name="welcome_next">İleri</string>
+    <string name="welcome_get_started">Başla</string>
+    <string name="welcome_distance_image">Illustration of the recommended distance</string>
+    <string name="welcome_title_distance">Position the phone correctly</string>
+    <string name="welcome_text_distance">Uygulama, ipin ve ziplama sesini kaydederek calisir. En iyi sonuclar icin telefonu kendinize yaklasik 50 cm uzaklikta konumlandirin.</string>
+    <string name="welcome_skip">Atla</string>
 </resources>

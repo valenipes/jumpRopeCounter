@@ -14,7 +14,7 @@
     <string name="history_jumps">%d 개의 점프</string>
     <string name="history_duration">%s</string>
     <string name="history_speed">분당 %d 점프</string>
-    <string name="history_summary">%d 개의 세션 · 총 %d 개의 점프</string>
+    <string name="history_summary">%1$d 개의 세션 · 총 %2$d 개의 점프</string>
     <string name="nav_main">녹음</string>
     <string name="nav_history">기록</string>
     <string name="nav_settings">설정</string>
@@ -101,4 +101,12 @@
     <string name="history_clear_confirm_message">이 작업은 저장된 모든 세션을 삭제하며 되돌릴 수 없습니다. 보정 설정은 영향을 받지 않습니다.</string>
     <string name="history_clear_confirm_yes">삭제</string>
     <string name="history_cleared_toast">기록이 삭제되었습니다</string>
+    <string name="welcome_title">Jump Rope Counter에 오신 것을 환영합니다</string>
+    <string name="welcome_text">이 앱은 인터넷 연결 없이 완전히 작동합니다. 모든 녹음, 통계, 설정은 이 기기에만 저장됩니다.</string>
+    <string name="welcome_next">다음</string>
+    <string name="welcome_get_started">시작하기</string>
+    <string name="welcome_distance_image">Illustration of the recommended distance</string>
+    <string name="welcome_title_distance">Position the phone correctly</string>
+    <string name="welcome_text_distance">이 앱은 로프와 점프 소리를 녹음해서 작동합니다. 최상의 결과를 얻으려면 휴대폰을 자신에게 약 50cm 떨어뜨려 놓으세요.</string>
+    <string name="welcome_skip">건너뛰기</string>
 </resources>

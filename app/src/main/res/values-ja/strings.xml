@@ -14,7 +14,7 @@
     <string name="history_jumps">%d 回のジャンプ</string>
     <string name="history_duration">%s</string>
     <string name="history_speed">%d 回/分</string>
-    <string name="history_summary">%d セッション · 計 %d 回のジャンプ</string>
+    <string name="history_summary">%1$d セッション · 計 %2$d 回のジャンプ</string>
     <string name="nav_main">録音</string>
     <string name="nav_history">履歴</string>
     <string name="nav_settings">設定</string>
@@ -101,4 +101,12 @@
     <string name="history_clear_confirm_message">この操作は保存されたすべてのセッションを削除し、元に戻せません。キャリブレーション設定は影響を受けません。</string>
     <string name="history_clear_confirm_yes">削除</string>
     <string name="history_cleared_toast">履歴を削除しました</string>
+    <string name="welcome_title">Jump Rope Counter へようこそ</string>
+    <string name="welcome_text">このアプリは完全にオフラインで動作します：インターネット接続は不要です。録音、統計、設定はすべてこのデバイスにのみ保存されます。</string>
+    <string name="welcome_next">次へ</string>
+    <string name="welcome_get_started">はじめる</string>
+    <string name="welcome_distance_image">Illustration of the recommended distance</string>
+    <string name="welcome_title_distance">Position the phone correctly</string>
+    <string name="welcome_text_distance">このアプリはロープとジャンプの音を録音して動作します。最良の結果を得るには、スマホを自分の約50cm離して置いてください。</string>
+    <string name="welcome_skip">スキップ</string>
 </resources>

@@ -14,7 +14,7 @@
     <string name="history_jumps">%d قفزات</string>
     <string name="history_duration">في %s</string>
     <string name="history_speed">%d قفزات/دقيقة</string>
-    <string name="history_summary">%d جلسات · %d قفزات إجمالاً</string>
+    <string name="history_summary">%1$d جلسات · %2$d قفزات إجمالاً</string>
     <string name="nav_main">التسجيل</string>
     <string name="nav_history">السجل</string>
     <string name="nav_settings">الإعدادات</string>
@@ -101,4 +101,12 @@
     <string name="history_clear_confirm_message">يؤدي هذا الإجراء إلى حذف جميع الجلسات المحفوظة ولا يمكن التراجع عنه. لا تتأثر إعدادات المعايرة.</string>
     <string name="history_clear_confirm_yes">مسح</string>
     <string name="history_cleared_toast">تم مسح السجل</string>
+    <string name="welcome_title">مرحبًا بك في Jump Rope Counter</string>
+    <string name="welcome_text">يعمل هذا التطبيق بشكل كامل دون اتصال: لا يتطلب أي اتصال بالإنترنت. يتم حفظ جميع التسجيلات والإحصائيات والإعدادات على هذا الجهاز فقط.</string>
+    <string name="welcome_next">التالي</string>
+    <string name="welcome_get_started">البدء</string>
+    <string name="welcome_distance_image">Illustration of the recommended distance</string>
+    <string name="welcome_title_distance">Position the phone correctly</string>
+    <string name="welcome_text_distance">يعمل التطبيق عن طريق تسجيل صوت الحبل وقفزاتك. ضع الهاتف على مسافة حوالي 50 سم منك للحصول على أفضل النتائج.</string>
+    <string name="welcome_skip">تخطي</string>
 </resources>

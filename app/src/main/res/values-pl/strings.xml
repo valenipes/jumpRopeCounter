@@ -14,7 +14,7 @@ Zacznij skakać!</string>
     <string name="history_jumps">%d skoków</string>
     <string name="history_duration">w %s</string>
     <string name="history_speed">%d skoków/min</string>
-    <string name="history_summary">%d sesji · łącznie %d skoków</string>
+    <string name="history_summary">%1$d sesji · łącznie %2$d skoków</string>
     <string name="nav_main">Nagrywanie</string>
     <string name="nav_history">Historia</string>
     <string name="nav_settings">Ustawienia</string>
@@ -101,4 +101,12 @@ Zacznij skakać!</string>
     <string name="history_clear_confirm_message">Ta akcja usuwa wszystkie zapisane sesje i nie można jej cofnąć. Ustawienia kalibracji nie zostają zmienione.</string>
     <string name="history_clear_confirm_yes">Wyczyść</string>
     <string name="history_cleared_toast">Historia wyczyszczona</string>
+    <string name="welcome_title">Witaj w Jump Rope Counter</string>
+    <string name="welcome_text">Ta aplikacja działa w pełni offline: nie jest wymagane połączenie z internetem. Wszystkie nagrania, statystyki i ustawienia są zapisywane tylko na tym urządzeniu.</string>
+    <string name="welcome_next">Dalej</string>
+    <string name="welcome_get_started">Rozpocznij</string>
+    <string name="welcome_distance_image">Illustration of the recommended distance</string>
+    <string name="welcome_title_distance">Position the phone correctly</string>
+    <string name="welcome_text_distance">Aplikacja działa przez nagrywanie dźwięku liny i skoków. Ustaw telefon około 50 cm od siebie, aby uzyskać najlepsze wyniki.</string>
+    <string name="welcome_skip">Pomiń</string>
 </resources>

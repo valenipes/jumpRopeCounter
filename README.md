@@ -31,6 +31,10 @@ All parameters are adjustable in **Settings → Advanced settings** (manual cali
 
 From the side menu → **Calibration**: 3 test recordings with known results (10 pure jumps, 10 counting aloud, 10 jumps + 5 s of silence) calibrate margin, refractory period, noise percentile/window and offset. Each audio is recorded once and analyzed offline with a two-step search (initial estimate from the clean audio, then refinement on all three), choosing the most robust combination. The recordings are persistent (`calib_test_N.wav`); "Repeat the tests" wipes them. The chosen parameters take effect on the next session.
 
+## Privacy
+
+This app works **completely offline**: no internet connection is required and no data is ever sent anywhere. All recordings, statistics and settings are stored **only on your device**.
+
 ## Vibe coding
 
 This app was built using the model **unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M** hosted locally on my own computer (8 GB VRAM, 16 GB RAM).
