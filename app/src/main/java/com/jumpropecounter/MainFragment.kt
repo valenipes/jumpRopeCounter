@@ -2,6 +2,9 @@ package com.jumpropecounter
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -55,12 +58,22 @@ class MainFragment : Fragment() {
                 isCountingDown = false
                 startRecording()
             } else {
-                jumpStatusText.textSize = 30f
+                // The countdown number has the same size as the final jump count
+                jumpStatusText.textSize = 64f
                 jumpStatusText.text = countdownSecondsLeft.toString()
+                // Short beep on the last three seconds (3, 2, 1)
+                if (countdownSecondsLeft <= 3) {
+                    playCountdownTone(SHORT_BEEP_MS)
+                }
                 uiHandler.postDelayed(this, 1000)
             }
         }
     }
+
+    // Countdown sounds: a long tone when the countdown starts and a short
+    // beep on each of the last three seconds (only when the delay is > 0)
+    private val LONG_TONE_MS = 800
+    private val SHORT_BEEP_MS = 200
 
     private var audioAnalyzer: AudioAnalyzer? = null
     private var recordingThread: Thread? = null
@@ -197,10 +210,66 @@ class MainFragment : Fragment() {
         micButton.background = requireContext().getDrawable(R.drawable.mic_button_bg_recording)
 
         statusText.text = ""
-        jumpStatusText.textSize = 30f
+        // The countdown number has the same size as the final jump count
+        jumpStatusText.textSize = 64f
         jumpStatusText.text = countdownSecondsLeft.toString()
 
+        // Long tone when the countdown starts (only if the delay is > 0,
+        // which is the only case in which the countdown runs)
+        playCountdownTone(LONG_TONE_MS)
+
         uiHandler.postDelayed(delayTick, 1000)
+    }
+
+    /** Plays a sine tone of [durationMs] milliseconds, used by the countdown
+     * (long tone at the start, short beeps on the last three seconds).
+     * Does nothing when the delay is 0 (no countdown). */
+    private fun playCountdownTone(durationMs: Int) {
+        if (delaySeconds <= 0) return
+        val sampleRate = 8000
+        val frequencyHz = 880.0
+        val amplitude = 0.4
+        val fadeSamples = sampleRate / 100 // 10 ms fade in/out to avoid clicks
+        val totalSamples = (durationMs / 1000.0 * sampleRate).toInt()
+        val samples = ShortArray(totalSamples)
+        val twoPi = 2.0 * Math.PI
+        for (i in 0 until totalSamples) {
+            val phase = twoPi * frequencyHz * i / sampleRate
+            val fade = minOf(
+                1.0, i.toDouble() / fadeSamples, (totalSamples - i).toDouble() / fadeSamples
+            )
+            samples[i] = (Math.sin(phase) * amplitude * fade * Short.MAX_VALUE).toInt().toShort()
+        }
+
+        val audioFormat = AudioFormat.Builder()
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setSampleRate(sampleRate)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .build()
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        Thread {
+            val audioTrack = AudioTrack.Builder()
+                .setAudioAttributes(audioAttributes)
+                .setAudioFormat(audioFormat)
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(samples.size * 2)
+                .build()
+            audioTrack.write(samples, 0, samples.size)
+            // Release the track once the tone has been played completely
+            audioTrack.setPlaybackPositionUpdateListener(object :
+                AudioTrack.OnPlaybackPositionUpdateListener {
+                override fun onMarkerReached(track: AudioTrack) {
+                    track.stop()
+                    track.release()
+                }
+                override fun onPeriodicNotification(track: AudioTrack) {}
+            })
+            audioTrack.setNotificationMarkerPosition(samples.size)
+            audioTrack.play()
+        }.start()
     }
 
     /** Cancels the active countdown and restores the idle state. */

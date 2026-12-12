@@ -41,7 +41,8 @@
 
     <!-- Status text in the center: "Jumping…" during recording,
          "Elaborando l'audio…" durante l'analisi e infine il numero di salti
-         (dimensione ingrandita in Kotlin al termine della sessione) -->
+         (dimensione ingrandita in Kotlin: anche il countdown prima della
+         registrazione e il numero di salti al termine della sessione) -->
     <TextView
         android:id="@+id/jump_status_text"
         android:layout_width="0dp"
