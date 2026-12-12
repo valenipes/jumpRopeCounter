@@ -72,8 +72,8 @@ class MainFragment : Fragment() {
 
     // Countdown sounds: a long tone when the countdown ends and the recording
     // starts and a short beep on each of the last three seconds (only when
-    // the delay is > 0). The tone is a single calm note (A4) with a soft
-    // raised-cosine envelope: smooth attack and release, nothing harsh
+    // the delay is > 0). The tone is a single soft tone (C5) with a trapezoid
+    // envelope: quick attack, steady hold, quick release, nothing harsh
     private val LONG_TONE_MS = 800
     private val SHORT_BEEP_MS = 200
 
@@ -226,16 +226,18 @@ class MainFragment : Fragment() {
     private fun playCountdownTone(durationMs: Int) {
         if (delaySeconds <= 0) return
         val sampleRate = 8000
-        // A single calm note (A4): nothing chime-like, just a steady tone
-        val frequencyHz = 440.0
+        // A single soft tone (C5): one steady note, nothing chime-like
+        val frequencyHz = 523.25
         val amplitude = 0.3
         val totalSamples = (durationMs / 1000.0 * sampleRate).toInt()
+        val fadeSamples = sampleRate / 100 // 10 ms attack/release ramps
         val samples = ShortArray(totalSamples)
         val twoPi = 2.0 * Math.PI
         for (i in 0 until totalSamples) {
             val phase = twoPi * frequencyHz * i / sampleRate
-            // Raised-cosine envelope: smooth attack and release, no click
-            val fade = Math.sin(Math.PI * i / totalSamples) * Math.sin(Math.PI * i / totalSamples)
+            // Trapezoid envelope: ramps in, steady hold, ramps out (no click)
+            val fade = minOf(1.0, i.toDouble() / fadeSamples,
+                (totalSamples - i).toDouble() / fadeSamples)
             samples[i] = (Math.sin(phase) * amplitude * fade * Short.MAX_VALUE).toInt().toShort()
         }
 
