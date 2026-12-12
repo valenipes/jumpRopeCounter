@@ -234,14 +234,14 @@ class MainFragment : Fragment() {
      * [frequencyHz], used by the countdown (long tone when it ends and the
      * recording starts, short beeps on the last three seconds). The long
      * final tone uses a trapezoid envelope, the short beeps a raised-cosine
-     * one (smooth rise and fall). Does nothing when the delay is 0 (no
-     * countdown). */
+     * one (smooth rise and fall). [volume] scales the loudness (default 1.0).
+     * Does nothing when the delay is 0 (no countdown). */
     private fun playCountdownTone(durationMs: Int, frequencyHz: Double = TONE_HZ,
-        smoothEnvelope: Boolean = false) {
+        smoothEnvelope: Boolean = false, volume: Double = 1.0) {
         if (delaySeconds <= 0) return
         val sampleRate = 8000
         // A single soft tone: one steady note, nothing chime-like
-        val amplitude = 0.3
+        val amplitude = 0.3 * volume
         val totalSamples = (durationMs / 1000.0 * sampleRate).toInt()
         val fadeSamples = sampleRate / 100 // 10 ms attack/release ramps (long tone)
         val samples = ShortArray(totalSamples)
@@ -419,8 +419,9 @@ class MainFragment : Fragment() {
         uiHandler.removeCallbacksAndMessages(null)
 
         // Long tone when the countdown ends and the recording starts
-        // (only if the delay is > 0, i.e. the countdown actually ran)
-        playCountdownTone(LONG_TONE_MS, LONG_TONE_HZ)
+        // (only if the delay is > 0, i.e. the countdown actually ran);
+        // slightly quieter than the beeps so it does not feel too loud
+        playCountdownTone(LONG_TONE_MS, LONG_TONE_HZ, volume = 0.8)
 
         // In timer mode the recording closes when it expires
         // (the badge shows the remaining time; here there is a safety stop
