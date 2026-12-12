@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stopwatch icon (top bar, round body and side knob): used by the delay
+     button on the main screen, with the waiting seconds drawn on top of it
+     in MainFragment. All shapes are filled (no strokes), so the ImageButton
+     android:tint colors the icon uniformly in every theme -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Top bar of the stopwatch -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M9,1 L15,1 L15,3 L9,3 Z" />
+
+    <!-- Round body: filled annulus (outer disk minus inner disk). IMPORTANT:
+         the dial center is exactly the viewport center (12,12), so that
+         scaleType=fitCenter on a square button places the dial at the
+         button center and the seconds text (centered in the button) lands
+         on the dial -->
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M19.5,12 A7.5,7.5 0 1,1 4.5,12 A7.5,7.5 0 1,1 19.5,12 Z M17.5,12 A5.5,5.5 0 1,0 6.5,12 A5.5,5.5 0 1,0 17.5,12 Z" />
+
+    <!-- Side knob (top right) -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M17.9,5.2 L20.4,2.7 L22.2,4.5 L19.7,6.5 Z" />
+</vector>

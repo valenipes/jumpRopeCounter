@@ -110,4 +110,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">The app works by recording the sound of the rope and your jumps. Place the phone about 50 cm away from you for the best results.</string>
     <string name="welcome_skip">Skip</string>
+    <string name="delay_set_title">Delay before recording</string>
+    <string name="delay_seconds_label">Seconds</string>
+    <string name="delay_button_desc">Seconds to wait before recording starts</string>
 </resources>

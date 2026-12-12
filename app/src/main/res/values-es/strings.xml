@@ -109,4 +109,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_skip">Saltar</string>
     <string name="welcome_text_distance">La app funciona grabando el sonido de la cuerda y tus saltos. Coloca el telefono a unos 50 cm de ti para obtener los mejores resultados.</string>
+    <string name="delay_set_title">Retraso antes de grabar</string>
+    <string name="delay_seconds_label">Segundos</string>
+    <string name="delay_button_desc">Segundos de espera antes de grabar</string>
 </resources>

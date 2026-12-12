@@ -109,4 +109,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">Приложение работает, записывая звук каната и ваших прыжков. Поставьте телефон примерно в 50 см от себя для лучших результатов.</string>
     <string name="welcome_skip">Пропустить</string>
+    <string name="delay_set_title">Задержка перед записью</string>
+    <string name="delay_seconds_label">Секунд</string>
+    <string name="delay_button_desc">Секунд ожидания перед началом записи</string>
 </resources>

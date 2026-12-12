@@ -109,4 +109,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">يعمل التطبيق عن طريق تسجيل صوت الحبل وقفزاتك. ضع الهاتف على مسافة حوالي 50 سم منك للحصول على أفضل النتائج.</string>
     <string name="welcome_skip">تخطي</string>
+    <string name="delay_set_title">التأخير قبل التسجيل</string>
+    <string name="delay_seconds_label">ثوانٍ</string>
+    <string name="delay_button_desc">ثوانٍ الانتظار قبل بدء التسجيل</string>
 </resources>

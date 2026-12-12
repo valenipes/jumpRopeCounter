@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.NumberPicker
@@ -24,6 +25,9 @@ class MainFragment : Fragment() {
     private lateinit var jumpStatusText: TextView
     private lateinit var statusText: TextView
     private lateinit var micButton: ImageButton
+    private lateinit var delayButton: ImageButton
+    private lateinit var delayButtonContainer: FrameLayout
+    private lateinit var delaySecondsText: TextView
     private lateinit var recordingBadge: LinearLayout
     private lateinit var recordingBadgeText: TextView
     private lateinit var recordingIndicatorDot: View
@@ -35,6 +39,28 @@ class MainFragment : Fragment() {
     // automatic stop when the chosen duration expires
     private var isTimerMode = false
     private var timerDurationMs = ModeManager.DEFAULT_TIMER_MS
+
+    // Delay before the recording starts (0-60 seconds, persisted):
+    // pressing the mic button starts a countdown instead of recording
+    private var delaySeconds = ModeManager.DEFAULT_DELAY_SECONDS
+    private var isCountingDown = false
+    private var countdownSecondsLeft = 0
+
+    // Ticks the countdown once per second
+    private val delayTick = object : Runnable {
+        override fun run() {
+            if (!isCountingDown) return
+            countdownSecondsLeft--
+            if (countdownSecondsLeft <= 0) {
+                isCountingDown = false
+                startRecording()
+            } else {
+                jumpStatusText.textSize = 30f
+                jumpStatusText.text = countdownSecondsLeft.toString()
+                uiHandler.postDelayed(this, 1000)
+            }
+        }
+    }
 
     private var audioAnalyzer: AudioAnalyzer? = null
     private var recordingThread: Thread? = null
@@ -57,6 +83,9 @@ class MainFragment : Fragment() {
         jumpStatusText = view.findViewById(R.id.jump_status_text)
         statusText = view.findViewById(R.id.status_text)
         micButton = view.findViewById(R.id.mic_button)
+        delayButton = view.findViewById(R.id.delay_button)
+        delayButtonContainer = view.findViewById(R.id.delay_button_container)
+        delaySecondsText = view.findViewById(R.id.delay_seconds_text)
         recordingBadge = view.findViewById(R.id.recording_badge)
 
         (activity as? MainActivity)?.setTopbarTitle(getString(R.string.app_name))
@@ -66,9 +95,11 @@ class MainFragment : Fragment() {
         modeStopwatchButton = view.findViewById(R.id.mode_stopwatch_button)
         timerDurationText = view.findViewById(R.id.timer_duration_text)
 
-        // Restore the saved mode and timer duration
+        // Restore the saved mode, timer duration and delay
         isTimerMode = ModeManager.getMode(requireContext()) == ModeManager.MODE_TIMER
         timerDurationMs = ModeManager.getTimerDurationMs(requireContext())
+        delaySeconds = ModeManager.getDelaySeconds(requireContext())
+        delaySecondsText.text = delaySeconds.toString()
         updateModeUi()
 
         modeTimerButton.setOnClickListener {
@@ -126,13 +157,84 @@ class MainFragment : Fragment() {
             }
         }
 
+        // Delay button: opens the picker (or cancels the active countdown)
+        delayButton.setOnClickListener {
+            if (isRecording) return@setOnClickListener
+            if (isCountingDown) {
+                cancelCountdown()
+            } else {
+                showDelayPicker()
+            }
+        }
+
         micButton.setOnClickListener {
+            if (isCountingDown) {
+                // Tapping the button while the countdown is running cancels it
+                cancelCountdown()
+                return@setOnClickListener
+            }
             if (!isRecording) {
-                startRecording()
+                if (delaySeconds > 0) {
+                    startCountdown()
+                } else {
+                    startRecording()
+                }
             } else {
                 stopRecording()
             }
         }
+    }
+
+    /** Starts the countdown: the app waits [delaySeconds] seconds before
+     * recording. Tapping either button cancels the countdown. */
+    private fun startCountdown() {
+        isCountingDown = true
+        countdownSecondsLeft = delaySeconds
+
+        // The button looks like it is recording, so the user understands
+        // that tapping it again stops the countdown
+        micButton.setImageResource(android.R.drawable.ic_media_pause)
+        micButton.background = requireContext().getDrawable(R.drawable.mic_button_bg_recording)
+
+        statusText.text = ""
+        jumpStatusText.textSize = 30f
+        jumpStatusText.text = countdownSecondsLeft.toString()
+
+        uiHandler.postDelayed(delayTick, 1000)
+    }
+
+    /** Cancels the active countdown and restores the idle state. */
+    private fun cancelCountdown() {
+        isCountingDown = false
+        uiHandler.removeCallbacks(delayTick)
+
+        micButton.setImageResource(android.R.drawable.ic_media_play)
+        micButton.background = requireContext().getDrawable(R.drawable.mic_button_bg)
+
+        statusText.text = ""
+        jumpStatusText.text = getString(R.string.status_idle)
+    }
+
+    /** Shows the delay selector (0-60 seconds) and persists the choice. */
+    private fun showDelayPicker() {
+        val context = requireContext()
+        val picker = NumberPicker(context).apply {
+            minValue = 0
+            maxValue = 60
+            wrapSelectorWheel = false
+            value = delaySeconds
+        }
+
+        AlertDialog.Builder(context)
+            .setTitle(R.string.delay_set_title)
+            .setView(picker)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                delaySeconds = picker.value
+                ModeManager.setDelaySeconds(context, delaySeconds)
+                delaySecondsText.text = delaySeconds.toString()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     /** Changes the mode (stopwatch/timer) and persists it. */
@@ -254,6 +356,9 @@ class MainFragment : Fragment() {
             timerDurationText.visibility = View.GONE
         }
 
+        // The delay button is hidden while recording
+        delayButtonContainer.visibility = View.GONE
+
         recordingBadge.visibility = View.VISIBLE
         val pulseAnim = AnimationUtils.loadAnimation(requireContext(), R.anim.pulse)
         recordingIndicatorDot.startAnimation(pulseAnim)
@@ -291,6 +396,7 @@ class MainFragment : Fragment() {
             timerDurationText.visibility = View.VISIBLE
             timerDurationText.text = formatTimerDuration()
         }
+        delayButtonContainer.visibility = View.VISIBLE
 
         // Applies the manual offset (Advanced settings; e.g. -1 if the last
         // jump is a rope noise): the shown jumps are the corrected ones
@@ -336,6 +442,7 @@ class MainFragment : Fragment() {
             timerDurationText.visibility = View.VISIBLE
             timerDurationText.text = formatTimerDuration()
         }
+        delayButtonContainer.visibility = View.VISIBLE
 
         recordingBadge.visibility = View.GONE
         recordingIndicatorDot.clearAnimation()

@@ -109,4 +109,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">यह ऐप रस्सी और आपके कूदने की आवाज रिकॉर्ड करके काम करता है। सर्वोत्तम परिणाम के लिए फोन को अपने से लगभग 50 सेमी दूर रखें।</string>
     <string name="welcome_skip">स्किप</string>
+    <string name="delay_set_title">रिकॉर्डिंग से पहले विलंब</string>
+    <string name="delay_seconds_label">सेकंड</string>
+    <string name="delay_button_desc">रिकॉर्डिंग शुरू होने से पहले प्रतीक्षा के सेकंड</string>
 </resources>

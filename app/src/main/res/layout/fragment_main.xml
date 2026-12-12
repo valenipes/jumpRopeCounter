@@ -153,4 +153,49 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- Delay button (right of the mic button): stopwatch icon with the
+         number of seconds to wait before the recording starts. Tapping it
+         opens a picker (0-60 seconds); tapping the mic button starts the
+         countdown, which can be cancelled -->
+    <FrameLayout
+        android:id="@+id/delay_button_container"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="@+id/mic_button"
+        app:layout_constraintStart_toEndOf="@+id/mic_button"
+        app:layout_constraintTop_toTopOf="@+id/mic_button">
+
+        <ImageButton
+            android:id="@+id/delay_button"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="1dp"
+            android:background="@null"
+            android:contentDescription="@string/delay_button_desc"
+            android:padding="2dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_timer"
+            android:tint="?attr/appTextPrimary" />
+
+        <!-- Seconds shown inside the icon: the icon (ic_timer) is drawn with
+             the dial centered in its 24x24 viewport, so with scaleType=
+             fitCenter on this square button the dial center coincides with
+             the button center and gravity="center" places the number exactly
+             on the dial. Do not change the icon without re-checking this -->
+        <TextView
+            android:id="@+id/delay_seconds_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="?attr/appTextPrimary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

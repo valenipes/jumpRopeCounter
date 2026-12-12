@@ -109,4 +109,7 @@ Zıplamaya başla!</string>
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">Uygulama, ipin ve ziplama sesini kaydederek calisir. En iyi sonuclar icin telefonu kendinize yaklasik 50 cm uzaklikta konumlandirin.</string>
     <string name="welcome_skip">Atla</string>
+    <string name="delay_set_title">Kayıt öncesi bekleme</string>
+    <string name="delay_seconds_label">Saniye</string>
+    <string name="delay_button_desc">Kayıt başlamadan önce beklenecek saniye</string>
 </resources>

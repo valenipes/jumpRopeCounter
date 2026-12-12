@@ -109,4 +109,7 @@ Fang an zu springen!</string>
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_skip">Überspringen</string>
     <string name="welcome_text_distance">Die App funktioniert, indem sie das Geraeusch des Seils und deiner Spruenge aufzeichnet. Stelle das Handy fuer die besten Ergebnisse etwa 50 cm von dir entfernt auf.</string>
+    <string name="delay_set_title">Verzögerung vor der Aufnahme</string>
+    <string name="delay_seconds_label">Sekunden</string>
+    <string name="delay_button_desc">Sekunden Wartezeit vor dem Aufnehmen</string>
 </resources>

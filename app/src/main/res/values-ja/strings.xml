@@ -109,4 +109,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">このアプリはロープとジャンプの音を録音して動作します。最良の結果を得るには、スマホを自分の約50cm離して置いてください。</string>
     <string name="welcome_skip">スキップ</string>
+    <string name="delay_set_title">録音前の遅延</string>
+    <string name="delay_seconds_label">秒</string>
+    <string name="delay_button_desc">録音開始までの待機秒数</string>
 </resources>

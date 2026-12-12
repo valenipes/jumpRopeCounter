@@ -109,4 +109,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">本应用通过录制绳子和跳跃的声音来工作。将手机放在距离自己约 50 厘米处可获得最佳效果。</string>
     <string name="welcome_skip">跳过</string>
+    <string name="delay_set_title">录音前延迟</string>
+    <string name="delay_seconds_label">秒</string>
+    <string name="delay_button_desc">录音开始前的等待秒数</string>
 </resources>

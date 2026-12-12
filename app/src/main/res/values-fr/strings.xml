@@ -108,4 +108,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">L\'app fonctionne en enregistrant le son de la corde et vos sauts. Placez le telephone a environ 50 cm de vous pour de meilleurs resultats.</string>
     <string name="welcome_skip">Passer</string>
+    <string name="delay_set_title">Délai avant l\'enregistrement</string>
+    <string name="delay_seconds_label">Secondes</string>
+    <string name="delay_button_desc">Secondes d\'attente avant l\'enregistrement</string>
 </resources>

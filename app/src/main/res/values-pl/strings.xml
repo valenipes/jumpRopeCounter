@@ -109,4 +109,7 @@ Zacznij skakać!</string>
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">Aplikacja działa przez nagrywanie dźwięku liny i skoków. Ustaw telefon około 50 cm od siebie, aby uzyskać najlepsze wyniki.</string>
     <string name="welcome_skip">Pomiń</string>
+    <string name="delay_set_title">Opóźnienie przed nagrywaniem</string>
+    <string name="delay_seconds_label">Sekundy</string>
+    <string name="delay_button_desc">Sekundy oczekiwania przed rozpoczęciem nagrywania</string>
 </resources>

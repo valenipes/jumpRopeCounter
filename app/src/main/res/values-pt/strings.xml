@@ -109,4 +109,7 @@ Comece a saltar!</string>
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">O app funciona gravando o som da corda e dos seus saltos. Coloque o telefone a cerca de 50 cm de si para obter os melhores resultados.</string>
     <string name="welcome_skip">Pular</string>
+    <string name="delay_set_title">Atraso antes de gravar</string>
+    <string name="delay_seconds_label">Segundos</string>
+    <string name="delay_button_desc">Segundos de espera antes de iniciar a gravação</string>
 </resources>

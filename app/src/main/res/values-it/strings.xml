@@ -110,4 +110,7 @@
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">L\'app funziona registrando il rumore della corda e dei tuoi salti: piazza il telefono a circa 50 cm da te per ottenere i migliori risultati.</string>
     <string name="welcome_skip">Salta</string>
+    <string name="delay_set_title">Attesa prima della registrazione</string>
+    <string name="delay_seconds_label">Secondi</string>
+    <string name="delay_button_desc">Secondi di attesa prima dell\'inizio della registrazione</string>
 </resources>

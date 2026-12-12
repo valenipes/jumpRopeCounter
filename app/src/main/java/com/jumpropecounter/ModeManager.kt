@@ -12,7 +12,8 @@ import android.content.Context
  *   the user expires.
  *
  * The choice is persisted in SharedPreferences (keys `rec_mode`,
- * `timer_minutes` and `timer_seconds` in the "settings" prefs).
+ * `timer_minutes`, `timer_seconds` and `delay_seconds` in the "settings"
+ * prefs).
  */
 object ModeManager {
 
@@ -21,12 +22,16 @@ object ModeManager {
     const val KEY_MODE = "rec_mode"
     const val KEY_TIMER_MINUTES = "timer_minutes"
     const val KEY_TIMER_SECONDS = "timer_seconds"
+    const val KEY_DELAY_SECONDS = "delay_seconds"
 
     const val MODE_TIMER = "timer"
     const val MODE_STOPWATCH = "stopwatch"
 
     /** Default timer duration: 1 minute. */
     const val DEFAULT_TIMER_MS = 60_000L
+
+    /** Default delay before the recording starts: 0 (no wait). */
+    const val DEFAULT_DELAY_SECONDS = 0
 
     /** Saved current mode (default: stopwatch). */
     fun getMode(context: Context): String {
@@ -52,6 +57,19 @@ object ModeManager {
             .edit()
             .putInt(KEY_TIMER_MINUTES, (durationMs / 60000).toInt())
             .putInt(KEY_TIMER_SECONDS, ((durationMs % 60000) / 1000).toInt())
+            .apply()
+    }
+
+    /** Seconds to wait before the recording starts (default: 0). */
+    fun getDelaySeconds(context: Context): Int {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getInt(KEY_DELAY_SECONDS, DEFAULT_DELAY_SECONDS)
+    }
+
+    fun setDelaySeconds(context: Context, seconds: Int) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putInt(KEY_DELAY_SECONDS, seconds)
             .apply()
     }
 }

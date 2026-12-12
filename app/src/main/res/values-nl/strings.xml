@@ -109,4 +109,7 @@ Begin met springen!</string>
     <string name="welcome_title_distance">Position the phone correctly</string>
     <string name="welcome_text_distance">De app werkt door het geluid van het touw en je sprongjes op te nemen. Plaats de telefoon ongeveer 50 cm van je af voor de beste resultaten.</string>
     <string name="welcome_skip">Overslaan</string>
+    <string name="delay_set_title">Vertraging voor de opname</string>
+    <string name="delay_seconds_label">Seconden</string>
+    <string name="delay_button_desc">Seconden wachten voor het starten van de opname</string>
 </resources>
