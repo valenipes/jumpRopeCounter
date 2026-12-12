@@ -3,6 +3,7 @@ package com.jumpropecounter
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.media.MediaRecorder.AudioSource
 import android.util.Log
 import java.io.File
 import java.io.FileOutputStream
@@ -265,6 +266,14 @@ class AudioAnalyzer {
     fun recordPcm(shouldStop: () -> Boolean = { false }): Pair<ShortArray, Long> {
         return recordInternal(shouldStop)
     }
+
+    /**
+     * Audio source used for the recording: [AudioSource.MIC] by default,
+     * or [AudioSource.DEFAULT] (the same microphone the OS uses for video
+     * recordings), which does not pick up the media-stream countdown tones,
+     * so the "GO" signal does not falsify the jump count.
+     */
+    var audioSource: Int = AudioSource.MIC
 
     /**
      * Analyzes already recorded PCM samples with the current parameters and
@@ -536,7 +545,7 @@ class AudioAnalyzer {
         Log.d(TAG, "Initializing AudioRecord: SR=$SAMPLE_RATE, buffer=$bufferSize")
 
         val audioRecord = AudioRecord(
-            MediaRecorder.AudioSource.MIC,
+            audioSource,
             SAMPLE_RATE,
             AudioFormat.CHANNEL_IN_MONO,
             AudioFormat.ENCODING_PCM_16BIT,

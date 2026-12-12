@@ -4,7 +4,9 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioRecord
 import android.media.AudioTrack
+import android.media.MediaRecorder
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -83,10 +85,15 @@ class MainFragment : Fragment() {
     // tone is the race-start "GO" signal: a high tone (A5), louder and more
     // piercing than the countdown beeps, like the starting signal of a timed
     // race (start lights / electronic starter)
-    private val LONG_TONE_MS = 900
+    private val LONG_TONE_MS = 450
     private val SHORT_BEEP_MS = 200
     private val TONE_HZ = 440.0           // short beeps (3, 2, 1)
     private val LONG_TONE_HZ = 880.0      // long tone at the end (GO)
+
+    // While recording, the app uses the OS microphone pipeline (the one
+    // used for video recordings), which does not pick up the media-stream
+    // countdown tones: the "GO" signal does not falsify the jump count
+    private val recordingAudioSource = MediaRecorder.AudioSource.DEFAULT
 
     private var audioAnalyzer: AudioAnalyzer? = null
     private var recordingThread: Thread? = null
@@ -417,6 +424,11 @@ class MainFragment : Fragment() {
         isRecording = true
         isStopped = false
         uiHandler.removeCallbacksAndMessages(null)
+
+        // The recording uses the OS microphone pipeline (the one used for
+        // video recordings), which does not pick up the media-stream
+        // countdown tones: the "GO" signal does not falsify the count
+        audioAnalyzer?.audioSource = recordingAudioSource
 
         // Long tone when the countdown ends and the recording starts
         // (only if the delay is > 0, i.e. the countdown actually ran);
