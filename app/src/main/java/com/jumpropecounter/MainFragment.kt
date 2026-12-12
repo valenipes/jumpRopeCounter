@@ -74,11 +74,12 @@ class MainFragment : Fragment() {
     // starts and a short beep on each of the last three seconds (only when
     // the delay is > 0). The tone is a single soft tone with a trapezoid
     // envelope: quick attack, steady hold, quick release, nothing harsh.
-    // The long final tone is slightly higher (D5) than the short beeps (C5)
+    // The short beeps are the classic race-start "beep" (A4) and the long
+    // final tone is the race-start "GO" note (C5)
     private val LONG_TONE_MS = 800
     private val SHORT_BEEP_MS = 200
-    private val TONE_HZ = 523.25          // short beeps
-    private val LONG_TONE_HZ = 587.33     // long tone at the end
+    private val TONE_HZ = 440.0           // short beeps (3, 2, 1)
+    private val LONG_TONE_HZ = 523.25     // long tone at the end (GO)
 
     private var audioAnalyzer: AudioAnalyzer? = null
     private var recordingThread: Thread? = null
