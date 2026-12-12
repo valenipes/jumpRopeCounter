@@ -38,6 +38,11 @@ class MainFragment : Fragment() {
     private lateinit var modeStopwatchButton: Button
     private lateinit var timerDurationText: TextView
 
+    // Size of the long status words ("Press the button to start", "Jumping…", …):
+    // use: the layout default (30sp) fits them on screen, while the numbers
+    // (countdown and final jump count) are enlarged to 64sp
+    private val statusTextSize = 30f
+
     // Recording mode: stopwatch (default) or timer with
     // automatic stop when the chosen duration expires
     private var isTimerMode = false
@@ -72,11 +77,12 @@ class MainFragment : Fragment() {
 
     // Countdown sounds: a long tone when the countdown ends and the recording
     // starts and a short beep on each of the last three seconds (only when
-    // the delay is > 0). The tone is a single soft tone with a trapezoid
-    // envelope: quick attack, steady hold, quick release, nothing harsh.
-    // The short beeps are the classic race-start "beep" (A4). The long final
-    // tone is the race-start "GO" signal: a high tone (A5) with a fast
-    // crescendo, louder and more piercing than the countdown beeps, like the
+    // the delay is > 0). The tone is a single soft tone with a smooth
+    // raised-cosine envelope: a fast gradual increase and a fast gradual
+    // decrease of the intensity, so nothing "cuts" and the beeps do not
+    // break abruptly. The short beeps are the classic race-start "beep"
+    // (A4); the long final tone is the race-start "GO" signal: a high tone
+    // (A5), louder and more piercing than the countdown beeps, like the
     // starting signal of a timed race (start lights / electronic starter)
     private val LONG_TONE_MS = 900
     private val SHORT_BEEP_MS = 200
@@ -235,17 +241,13 @@ class MainFragment : Fragment() {
         // A single soft tone: one steady note, nothing chime-like
         val amplitude = 0.3
         val totalSamples = (durationMs / 1000.0 * sampleRate).toInt()
-        val fadeSamples = sampleRate / 100 // 10 ms attack/release ramps
         val samples = ShortArray(totalSamples)
         val twoPi = 2.0 * Math.PI
         for (i in 0 until totalSamples) {
             val phase = twoPi * frequencyHz * i / sampleRate
-            // Trapezoid envelope: ramps in, steady hold, ramps out (no
-            // click). For the long "GO" tone the attack is a fast
-            // crescendo, so the tone rises sharply like a starting signal
-            val attack = minOf(1.0, i.toDouble() / fadeSamples)
-            val release = minOf(1.0, (totalSamples - i).toDouble() / fadeSamples)
-            val fade = attack * release
+            // Raised-cosine envelope: fast gradual rise, smooth peak and
+            // fast gradual fall, so the sound never cuts abruptly
+            val fade = Math.sin(Math.PI * i / totalSamples) * Math.sin(Math.PI * i / totalSamples)
             samples[i] = (Math.sin(phase) * amplitude * fade * Short.MAX_VALUE).toInt().toShort()
         }
 
@@ -289,6 +291,7 @@ class MainFragment : Fragment() {
         micButton.background = requireContext().getDrawable(R.drawable.mic_button_bg)
 
         statusText.text = ""
+        jumpStatusText.textSize = statusTextSize
         jumpStatusText.text = getString(R.string.status_idle)
     }
 
@@ -428,7 +431,7 @@ class MainFragment : Fragment() {
 
         // No live counter: during recording "Jumping…" is shown
         // and the jump count appears only at the end of processing
-        jumpStatusText.textSize = 30f
+        jumpStatusText.textSize = statusTextSize
         jumpStatusText.text = getString(R.string.status_jumping)
 
         // In timer mode the duration is visible only before recording
