@@ -72,8 +72,8 @@ class MainFragment : Fragment() {
 
     // Countdown sounds: a long tone when the countdown ends and the recording
     // starts and a short beep on each of the last three seconds (only when
-    // the delay is > 0). The tone is a soft two-note "ding-dong" (a fifth
-    // apart, gentle envelope) instead of a harsh pure sine
+    // the delay is > 0). The tone is a single calm note (A4) with a soft
+    // raised-cosine envelope: smooth attack and release, nothing harsh
     private val LONG_TONE_MS = 800
     private val SHORT_BEEP_MS = 200
 
@@ -219,28 +219,23 @@ class MainFragment : Fragment() {
         uiHandler.postDelayed(delayTick, 1000)
     }
 
-    /** Plays a soft two-note tone of [durationMs] milliseconds, used by the
-     * countdown (long tone when it ends and the recording starts, short
-     * "ding-dong" on the last three seconds).
+    /** Plays a soft single-note tone of [durationMs] milliseconds, used by
+     * the countdown (long tone when it ends and the recording starts, short
+     * beeps on the last three seconds).
      * Does nothing when the delay is 0 (no countdown). */
     private fun playCountdownTone(durationMs: Int) {
         if (delaySeconds <= 0) return
         val sampleRate = 8000
-        // Two notes a perfect fifth apart (C5 then G5): sounds like a
-        // pleasant two-note chime rather than a harsh single sine
-        val noteHz = doubleArrayOf(523.25, 783.99)
+        // A single calm note (A4): nothing chime-like, just a steady tone
+        val frequencyHz = 440.0
         val amplitude = 0.3
-        val fadeSamples = sampleRate / 100 // 10 ms fade in/out to avoid clicks
         val totalSamples = (durationMs / 1000.0 * sampleRate).toInt()
         val samples = ShortArray(totalSamples)
         val twoPi = 2.0 * Math.PI
-        val noteDurationSamples = totalSamples / noteHz.size
         for (i in 0 until totalSamples) {
-            val note = minOf(i / noteDurationSamples, noteHz.size - 1)
-            val phase = twoPi * noteHz[note] * i / sampleRate
-            val fade = minOf(
-                1.0, i.toDouble() / fadeSamples, (totalSamples - i).toDouble() / fadeSamples
-            )
+            val phase = twoPi * frequencyHz * i / sampleRate
+            // Raised-cosine envelope: smooth attack and release, no click
+            val fade = Math.sin(Math.PI * i / totalSamples) * Math.sin(Math.PI * i / totalSamples)
             samples[i] = (Math.sin(phase) * amplitude * fade * Short.MAX_VALUE).toInt().toShort()
         }
 
