@@ -7,14 +7,14 @@ Android app for counting rope jumps through microphone.
 ## Features
 
 - **Counting**: analysis at the end of the recording (high-pass filter, noise-adaptive threshold, refractory period from autocorrelation, weak-jump recovery). Details in the [Detection logic](#detection-logic) section.
-- **Modes**: stopwatch (manual stop) or timer (auto stop when the chosen time expires). In timer mode the last seconds sound too: soft beeps on the last three seconds and a high "GO" tone when the timer expires (the recording ends at the same moment; the tones are not recorded).
+- **Modes**: stopwatch (manual stop) or timer (auto stop when the chosen time expires). In timer mode a high "GO" tone sounds when the timer expires, after the recording has stopped (so it is never recorded and cannot falsify the count).
 - **Delay before recording**: a stopwatch button next to the record button shows the number of seconds to wait; tap it to choose 0–60 seconds, then press the record button and the app counts down before starting to record/count. During the countdown the number is shown large (like the final jump count) and a tone sounds: soft beeps on the last three seconds and a high tone when the countdown ends; the recording starts right after the final tone.
 - **Statistics**: 3 charts of the trend over time — jumps, jump time, speed — with record and totals.
 - **History**: sessions saved (jumps, date, duration, speed), with a configurable limit ("Sessions to remember", default 100, or "Never delete"), a "Clear history" action and **swipe to delete**: swipe an entry sideways to reveal the trash icon and release past the threshold to delete just that session.
 - **Calibration**: 3 guided test recordings with known results automatically compute the best parameters for your environment (see the [Calibration](#calibration) section).
 - **Themes**: system default (phone's dynamic palette on Android 12+), dark and light. Colors come from theme attributes, never hard-coded.
 - **15 languages**: Italian, English, Spanish, 中文, हिन्दी, العربية, French, Russian, Portuguese, 日本語, German, Korean, Turkish, Polish, Dutch. Default is "system": the app follows the phone's language. 
-- **Sounds**: a switch in Settings enables or disables all the countdown audio (beeps before the recording starts and the end-of-recording countdown in timer mode). Enabled by default.
+- **Sounds**: a switch in Settings enables or disables all the countdown audio (beeps before the recording starts, the "GO" tone and the timer-expiry tone). Enabled by default.
 
 ## Detection logic
 

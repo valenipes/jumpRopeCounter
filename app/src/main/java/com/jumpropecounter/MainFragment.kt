@@ -100,11 +100,11 @@ class MainFragment : Fragment() {
     // SoundsManager when the fragment is created (Settings → Sounds)
     private var soundsEnabled = true
 
-    // Latch for the timer end-of-recording countdown: the last second for
-    // which a beep has already been played (3, 2, 1) or the long tone has
-    // already been played (0 = expired). Reset when a recording starts, so
-    // each beep plays exactly once (the progress callback fires ~100 ms)
-    private var lastTimerBeepSecond = -1
+    // Whether the timer-expiry "GO" tone has already been played for the
+    // current recording (latch): the tone is played once, after the
+    // recording has stopped, so it is never recorded. Reset when a
+    // recording starts
+    private var timerEndTonePlayed = false
 
     // The recording starts when the final "GO" tone ends (the tone is not
     // recorded, otherwise it would falsify the count): the app waits for
@@ -193,11 +193,15 @@ class MainFragment : Fragment() {
                 if (isRecording) {
                     if (isTimerMode) {
                         // In timer mode the badge shows the REMAINING time;
-                        // the end-of-recording countdown sounds (beeps at
-                        // 3/2/1 s and the "GO" tone) and the recording
-                        // closes when the timer expires
+                        // when the timer expires the recording is closed
+                        // (isStopped) and the "GO" tone is played only AFTER
+                        // the recording has stopped (in finishRecording), so
+                        // the tone is never recorded and cannot falsify the
+                        // count
                         val remainingMs = timerDurationMs - elapsedMs
-                        updateTimerEndCountdown(remainingMs)
+                        if (remainingMs <= 0L) {
+                            isStopped = true
+                        }
                         val remainingSeconds = (maxOf(0L, remainingMs) / 1000)
                         recordingBadgeText.text = String.format(
                             "REC  %02d:%02d", remainingSeconds / 60, remainingSeconds % 60
@@ -475,16 +479,16 @@ class MainFragment : Fragment() {
     private fun startRecordingNow() {
         Log.d(TAG, "=== START ===")
 
-        // In timer mode the recording closes when it expires
-        // (the badge shows the remaining time). The end-of-recording
-        // countdown is driven by the progress callback (updateTimerEndCountdown);
-        // here there is a dedicated safety runnable that fires at the exact
-        // expiry time, for the case in which the audio is not delivered to
-        // the loop (it plays the "GO" tone and stops the recording if the
-        // callback did not already do it). It is removed together with all
-        // the other callbacks by removeCallbacksAndMessages(null) in
-        // finishRecording/finishRecordingWithError/onDestroyView
-        lastTimerBeepSecond = -1
+        // In timer mode the recording closes when it expires (the badge
+        // shows the remaining time). The "GO" tone is NOT played here and is
+        // NOT scheduled during the recording: it is played only after the
+        // recording has stopped (finishRecording), so it is never recorded
+        // and cannot falsify the count. Here there is a dedicated safety
+        // runnable that stops the recording at the exact expiry time, for the
+        // case in which the audio is not delivered to the loop. It is removed
+        // together with all the other callbacks by removeCallbacksAndMessages(null)
+        // in finishRecording/finishRecordingWithError/onDestroyView
+        timerEndTonePlayed = false
         if (isTimerMode) {
             uiHandler.postDelayed(timerEndSafeguard, timerDurationMs)
         }
@@ -540,44 +544,33 @@ class MainFragment : Fragment() {
     }
 
     /** Safety end-of-recording action in timer mode (postDelayed from
-     * startRecordingNow): plays the "GO" tone and stops the recording when
-     * the timer expires, even if the progress callback stopped delivering
-     * audio. The latch (lastTimerBeepSecond) prevents a duplicate tone if
-     * the callback already fired. */
+     * startRecordingNow): stops the recording when the timer expires, even
+     * if the progress callback stopped delivering audio. The "GO" tone is
+     * NOT played here (it would be recorded); it is played after the
+     * recording has stopped, in finishRecording. */
     private val timerEndSafeguard = Runnable {
-        if (isRecording) updateTimerEndCountdown(0L)
+        if (isRecording) isStopped = true
     }
 
-    /** End-of-recording countdown audio in timer mode: a short beep (A4,
-     * same as the pre-recording countdown) when 3, 2 and 1 seconds remain,
-     * then the long "GO" tone (A5, trapezoid envelope) when the timer
-     * expires. [remainingMs] drives the beeps from the actual recording
-     * elapsed time (the progress callback fires ~every 100 ms); the latch
-     * ensures each second sounds exactly once. When expired it also sets
-     * isStopped, which closes the recording: the tone is played on the
-     * media stream (not the microphone pipeline), so it is not recorded. */
-    private fun updateTimerEndCountdown(remainingMs: Long) {
-        if (remainingMs <= 0L) {
-            if (lastTimerBeepSecond != 0) {
-                lastTimerBeepSecond = 0
-                isStopped = true
-                playCountdownTone(LONG_TONE_MS, LONG_TONE_HZ,
-                    smoothEnvelope = false, volume = 0.8, force = true)
-            }
-            return
-        }
-        // Integer seconds remaining: beep exactly when the third (then the
-        // second and the first) second starts, i.e. at 3000/2000/1000 ms
-        val secondsLeft = (remainingMs / 1000L).toInt()
-        if (secondsLeft in 1..3 && lastTimerBeepSecond != secondsLeft) {
-            lastTimerBeepSecond = secondsLeft
-            playCountdownTone(SHORT_BEEP_MS, TONE_HZ,
-                smoothEnvelope = true, volume = 1.0, force = true)
+    /** Plays the timer-expiry "GO" tone (A5, trapezoid envelope) AFTER the
+     * recording has stopped and the audio has been processed, so the tone is
+     * never recorded and cannot falsify the count. Guarded by a latch so it
+     * plays exactly once per recording (reset in startRecordingNow). */
+    private fun playTimerEndToneIfNeeded() {
+        if (isTimerMode && !timerEndTonePlayed) {
+            timerEndTonePlayed = true
+            playCountdownTone(LONG_TONE_MS, LONG_TONE_HZ,
+                smoothEnvelope = false, volume = 0.8, force = true)
         }
     }
 
     private fun finishRecording(result: AudioAnalyzer.RecordingResult) {
         uiHandler.removeCallbacksAndMessages(null)
+
+        // The recording has stopped and the audio has been processed: now (and
+        // not before) the timer-expiry "GO" tone can sound, so it is never
+        // recorded and cannot falsify the count
+        playTimerEndToneIfNeeded()
 
         // Processing completed: the timer duration becomes visible again
         if (isTimerMode) {
