@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">Tippen, um aufzuzeichnen und Sprünge zu zählen</string>
-    <string name="status_idle">Tippe den Knopf, um zu starten</string>
     <string name="status_recording">Aufzeichnung…</string>
     <string name="status_jumping">Springen…</string>
     <string name="status_processing">Audio wird verarbeitet…</string>

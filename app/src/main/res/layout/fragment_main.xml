@@ -48,7 +48,6 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingHorizontal="24dp"
-        android:text="@string/status_idle"
         android:textColor="?attr/appTextPrimary"
         android:textSize="30sp"
         android:textStyle="bold"
@@ -125,13 +124,12 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Status / result -->
+    <!-- Status / result (empty until a result or an error appears) -->
     <TextView
         android:id="@+id/status_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
-        android:text="@string/status_idle"
         android:textColor="?attr/appMutedText"
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/mic_button"

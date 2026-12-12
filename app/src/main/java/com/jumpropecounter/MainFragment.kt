@@ -236,8 +236,9 @@ class MainFragment : Fragment() {
             }, timerDurationMs)
         }
 
-        statusText.text = getString(R.string.status_idle)
-        statusText.setTextColor(ThemeManager.resolveThemeColor(requireContext(), R.attr.appMutedText))
+        // The status line above the button stays empty during recording
+        // (no "press the button" hint: the button is self-explanatory)
+        statusText.text = ""
 
         micButton.setImageResource(android.R.drawable.ic_media_pause)
         micButton.background = requireContext().getDrawable(R.drawable.mic_button_bg_recording)

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">Нажмите, чтобы начать запись и счёт прыжков</string>
-    <string name="status_idle">Нажмите кнопку, чтобы начать</string>
     <string name="status_recording">Идёт запись…</string>
     <string name="status_jumping">Прыгаем…</string>
     <string name="status_processing">Обработка звука…</string>

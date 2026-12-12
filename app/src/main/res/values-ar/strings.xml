@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">اضغط للبدء بالتسجيل وحساب القفزات</string>
-    <string name="status_idle">اضغط الزر للبدء</string>
     <string name="status_recording">جاري التسجيل…</string>
     <string name="status_jumping">أنت تقفز…</string>
     <string name="status_processing">جارٍ معالجة الصوت…</string>

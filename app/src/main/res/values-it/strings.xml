@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Jump Rope Counter</string>
     <string name="microphone_button_desc">Premi per registrare e contare i salti</string>
-    <string name="status_idle">Premi il pulsante per iniziare</string>
     <string name="status_recording">Registrazione…</string>
     <string name="status_jumping">Saltando…</string>
     <string name="status_processing">Elaborando l\'audio…</string>

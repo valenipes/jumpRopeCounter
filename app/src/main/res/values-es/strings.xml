@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">Pulsa para grabar y contar los saltos</string>
-    <string name="status_idle">Pulsa el botón para empezar</string>
     <string name="status_recording">Grabando…</string>
     <string name="status_jumping">Saltando…</string>
     <string name="status_processing">Procesando el audio…</string>

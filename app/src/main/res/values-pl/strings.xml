@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">Naciśnij, aby nagrać i liczyć skoki</string>
-    <string name="status_idle">Naciśnij przycisk, aby rozpocząć</string>
     <string name="status_recording">Nagrywanie…</string>
     <string name="status_jumping">Skakanie…</string>
     <string name="status_processing">Przetwarzanie dźwięku…</string>
