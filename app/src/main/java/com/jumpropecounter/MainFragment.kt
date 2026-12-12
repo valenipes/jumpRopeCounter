@@ -95,6 +95,14 @@ class MainFragment : Fragment() {
     // countdown tones: the "GO" signal does not falsify the jump count
     private val recordingAudioSource = MediaRecorder.AudioSource.DEFAULT
 
+    // The recording starts when the final "GO" tone ends (the tone is not
+    // recorded, otherwise it would falsify the count): the app waits for
+    // this many milliseconds after the tone before starting
+    private val toneTailMs = 300L
+
+    // Runnable that starts the recording after the "GO" tone has ended
+    private val startRecordingDelayed = Runnable { if (isCountingDown) startRecording() }
+
     private var audioAnalyzer: AudioAnalyzer? = null
     private var recordingThread: Thread? = null
     private var isRecording = false
@@ -420,7 +428,7 @@ class MainFragment : Fragment() {
     }
 
     private fun startRecording() {
-        Log.d(TAG, "=== START ===")
+        Log.d(TAG, "=== COUNTDOWN ENDED: recording armed ===")
         isRecording = true
         isStopped = false
         uiHandler.removeCallbacksAndMessages(null)
@@ -430,10 +438,22 @@ class MainFragment : Fragment() {
         // countdown tones: the "GO" signal does not falsify the count
         audioAnalyzer?.audioSource = recordingAudioSource
 
-        // Long tone when the countdown ends and the recording starts
-        // (only if the delay is > 0, i.e. the countdown actually ran);
-        // slightly quieter than the beeps so it does not feel too loud
+        // Long tone when the countdown ends: the recording starts only when
+        // the tone ends (plus a short tail), so the tone is not recorded
+        // (otherwise it would falsify the count)
+        val toneDelayMs = if (delaySeconds > 0) LONG_TONE_MS + toneTailMs else 0L
         playCountdownTone(LONG_TONE_MS, LONG_TONE_HZ, volume = 0.8)
+        if (toneDelayMs > 0) {
+            uiHandler.postDelayed({ startRecordingNow() }, toneDelayMs)
+        } else {
+            startRecordingNow()
+        }
+    }
+
+    /** Actually starts the audio recording (the countdown tone, if any, has
+     * already ended by now). */
+    private fun startRecordingNow() {
+        Log.d(TAG, "=== START ===")
 
         // In timer mode the recording closes when it expires
         // (the badge shows the remaining time; here there is a safety stop
