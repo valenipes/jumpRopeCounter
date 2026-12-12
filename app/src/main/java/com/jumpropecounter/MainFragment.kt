@@ -77,13 +77,12 @@ class MainFragment : Fragment() {
 
     // Countdown sounds: a long tone when the countdown ends and the recording
     // starts and a short beep on each of the last three seconds (only when
-    // the delay is > 0). The tone is a single soft tone with a smooth
-    // raised-cosine envelope: a fast gradual increase and a fast gradual
-    // decrease of the intensity, so nothing "cuts" and the beeps do not
-    // break abruptly. The short beeps are the classic race-start "beep"
-    // (A4); the long final tone is the race-start "GO" signal: a high tone
-    // (A5), louder and more piercing than the countdown beeps, like the
-    // starting signal of a timed race (start lights / electronic starter)
+    // the delay is > 0). The tone is a single soft tone with a trapezoid
+    // envelope: quick attack, steady hold, quick release, nothing harsh.
+    // The short beeps are the classic race-start "beep" (A4). The long final
+    // tone is the race-start "GO" signal: a high tone (A5), louder and more
+    // piercing than the countdown beeps, like the starting signal of a timed
+    // race (start lights / electronic starter)
     private val LONG_TONE_MS = 900
     private val SHORT_BEEP_MS = 200
     private val TONE_HZ = 440.0           // short beeps (3, 2, 1)
@@ -241,13 +240,14 @@ class MainFragment : Fragment() {
         // A single soft tone: one steady note, nothing chime-like
         val amplitude = 0.3
         val totalSamples = (durationMs / 1000.0 * sampleRate).toInt()
+        val fadeSamples = sampleRate / 100 // 10 ms attack/release ramps
         val samples = ShortArray(totalSamples)
         val twoPi = 2.0 * Math.PI
         for (i in 0 until totalSamples) {
             val phase = twoPi * frequencyHz * i / sampleRate
-            // Raised-cosine envelope: fast gradual rise, smooth peak and
-            // fast gradual fall, so the sound never cuts abruptly
-            val fade = Math.sin(Math.PI * i / totalSamples) * Math.sin(Math.PI * i / totalSamples)
+            // Trapezoid envelope: ramps in, steady hold, ramps out (no click)
+            val fade = minOf(1.0, i.toDouble() / fadeSamples,
+                (totalSamples - i).toDouble() / fadeSamples)
             samples[i] = (Math.sin(phase) * amplitude * fade * Short.MAX_VALUE).toInt().toShort()
         }
 
