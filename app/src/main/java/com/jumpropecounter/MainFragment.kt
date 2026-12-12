@@ -214,15 +214,12 @@ class MainFragment : Fragment() {
         jumpStatusText.textSize = 64f
         jumpStatusText.text = countdownSecondsLeft.toString()
 
-        // Long tone when the countdown starts (only if the delay is > 0,
-        // which is the only case in which the countdown runs)
-        playCountdownTone(LONG_TONE_MS)
-
         uiHandler.postDelayed(delayTick, 1000)
     }
 
     /** Plays a sine tone of [durationMs] milliseconds, used by the countdown
-     * (long tone at the start, short beeps on the last three seconds).
+     * (long tone when it ends and the recording starts, short beeps on the
+     * last three seconds).
      * Does nothing when the delay is 0 (no countdown). */
     private fun playCountdownTone(durationMs: Int) {
         if (delaySeconds <= 0) return
@@ -397,6 +394,10 @@ class MainFragment : Fragment() {
         isRecording = true
         isStopped = false
         uiHandler.removeCallbacksAndMessages(null)
+
+        // Long tone when the countdown ends and the recording starts
+        // (only if the delay is > 0, i.e. the countdown actually ran)
+        playCountdownTone(LONG_TONE_MS)
 
         // In timer mode the recording closes when it expires
         // (the badge shows the remaining time; here there is a safety stop
