@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">タップして録音を始め、ジャンプをカウント</string>
+    <string name="status_idle">ボタンを押して開始</string>
     <string name="status_recording">録音中…</string>
     <string name="status_jumping">ジャンプ中…</string>
     <string name="status_processing">オーディオを処理中…</string>

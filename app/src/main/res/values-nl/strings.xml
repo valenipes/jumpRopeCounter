@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">Tik om op te nemen en sprongen te tellen</string>
+    <string name="status_idle">Tik op de knop om te beginnen</string>
     <string name="status_recording">Opnemen…</string>
     <string name="status_jumping">Springen…</string>
     <string name="status_processing">Audio verwerken…</string>

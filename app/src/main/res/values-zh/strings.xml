@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">点击按钮开始录音并计数</string>
+    <string name="status_idle">点击按钮开始</string>
     <string name="status_recording">录音中…</string>
     <string name="status_jumping">跳跃中…</string>
     <string name="status_processing">正在处理音频…</string>

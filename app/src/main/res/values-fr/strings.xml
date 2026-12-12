@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">Appuyez pour enregistrer et compter les sauts</string>
+    <string name="status_idle">Appuyez sur le bouton pour commencer</string>
     <string name="status_recording">Enregistrement…</string>
     <string name="status_jumping">Saut en cours…</string>
     <string name="status_processing">Traitement de l\'audio…</string>

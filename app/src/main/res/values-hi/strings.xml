@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">रिकॉर्ड करने और जंप गिनने के लिए दबाएँ</string>
+    <string name="status_idle">शुरू करने के लिए बटन दबाएँ</string>
     <string name="status_recording">रिकॉर्डिंग…</string>
     <string name="status_jumping">कूद रहे हैं…</string>
     <string name="status_processing">ऑडियो संसाधित हो रहा है…</string>

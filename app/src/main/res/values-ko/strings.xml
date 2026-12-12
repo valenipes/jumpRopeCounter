@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">탭하여 녹음하고 점프를 세세요</string>
+    <string name="status_idle">버튼을 눌러 시작하세요</string>
     <string name="status_recording">녹음 중…</string>
     <string name="status_jumping">점프 중…</string>
     <string name="status_processing">오디오 처리 중…</string>

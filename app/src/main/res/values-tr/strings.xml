@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="microphone_button_desc">Kaydetmek ve zıplamaları saymak için dokun</string>
+    <string name="status_idle">Başlamak için düğmeye dokun</string>
     <string name="status_recording">Kaydediliyor…</string>
     <string name="status_jumping">Zıplıyorsun…</string>
     <string name="status_processing">Ses işleniyor…</string>

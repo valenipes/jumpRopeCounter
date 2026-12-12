@@ -48,6 +48,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingHorizontal="24dp"
+        android:text="@string/status_idle"
         android:textColor="?attr/appTextPrimary"
         android:textSize="30sp"
         android:textStyle="bold"
