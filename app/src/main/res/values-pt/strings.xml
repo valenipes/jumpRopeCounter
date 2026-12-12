@@ -97,6 +97,8 @@ Comece a saltar!</string>
     <string name="calib_error">Erro: %s</string>
     <string name="settings_clear_history">Limpar histórico</string>
     <string name="settings_clear_history_subtitle">Eliminar todas as sessões salvas</string>
+    <string name="settings_sounds">Sons</string>
+    <string name="settings_sounds_desc">Bipes de contagem regressiva antes de gravar e contagem regressiva no fim no modo temporizador. Ativo por omissão.</string>
     <string name="history_clear_confirm_title">Limpar o histórico?</string>
     <string name="history_clear_confirm_message">Esta ação elimina todas as sessões salvas e não pode ser desfeita. As definições de calibração não são alteradas.</string>
     <string name="history_clear_confirm_yes">Limpar</string>

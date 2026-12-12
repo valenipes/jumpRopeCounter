@@ -98,6 +98,8 @@
     <string name="calib_error">Error: %s</string>
     <string name="settings_clear_history">Clear history</string>
     <string name="settings_clear_history_subtitle">Delete all saved sessions</string>
+    <string name="settings_sounds">Sounds</string>
+    <string name="settings_sounds_desc">Countdown beeps before recording and the end-of-recording countdown in timer mode. Enabled by default.</string>
     <string name="history_clear_confirm_title">Clear history?</string>
     <string name="history_clear_confirm_message">This action deletes all saved sessions and cannot be undone. Calibration settings are not affected.</string>
     <string name="history_clear_confirm_yes">Clear</string>

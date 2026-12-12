@@ -97,6 +97,8 @@ Begin met springen!</string>
     <string name="calib_error">Fout: %s</string>
     <string name="settings_clear_history">Geschiedenis wissen</string>
     <string name="settings_clear_history_subtitle">Alle opgeslagen sessies verwijderen</string>
+    <string name="settings_sounds">Geluiden</string>
+    <string name="settings_sounds_desc">Aftel-gepiepjes voor de opname en afteldsound in de timermodus. Standaard ingeschakeld.</string>
     <string name="history_clear_confirm_title">Geschiedenis wissen?</string>
     <string name="history_clear_confirm_message">Deze actie verwijdert alle opgeslagen sessies en kan niet ongedaan worden gemaakt. De kalibratie-instellingen blijven ongewijzigd.</string>
     <string name="history_clear_confirm_yes">Wis</string>

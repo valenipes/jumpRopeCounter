@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import com.google.android.material.switchmaterial.SwitchMaterial
 
 /**
  * Main settings page: list of entries.
@@ -24,6 +25,8 @@ class SettingsFragment : Fragment() {
     private lateinit var historyLimitSettingItem: LinearLayout
     private lateinit var historyLimitSettingValue: TextView
     private lateinit var clearHistorySettingItem: LinearLayout
+    private lateinit var soundsSettingItem: LinearLayout
+    private lateinit var soundsSwitch: SwitchMaterial
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -42,6 +45,8 @@ class SettingsFragment : Fragment() {
         historyLimitSettingItem = view.findViewById(R.id.history_limit_setting_item)
         historyLimitSettingValue = view.findViewById(R.id.history_limit_setting_value)
         clearHistorySettingItem = view.findViewById(R.id.clear_history_setting_item)
+        soundsSettingItem = view.findViewById(R.id.sounds_setting_item)
+        soundsSwitch = view.findViewById(R.id.sounds_switch)
 
         (activity as? MainActivity)?.setTopbarTitle(getString(R.string.nav_settings))
 
@@ -76,6 +81,17 @@ class SettingsFragment : Fragment() {
 
         // Clear history: destructive action, always ask for confirmation.
         // Touches only the history (HistoryStore); calibration is not touched.
+        // Sounds: a single switch enables or disables all the countdown
+        // audio (beeps before recording and end-of-recording countdown).
+        // The whole row is clickable: tapping it toggles the switch
+        soundsSwitch.isChecked = SoundsManager.isEnabled(requireContext())
+        soundsSwitch.setOnCheckedChangeListener { _, checked ->
+            SoundsManager.setEnabled(requireContext(), checked)
+        }
+        soundsSettingItem.setOnClickListener {
+            soundsSwitch.toggle()
+        }
+
         clearHistorySettingItem.setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle(R.string.history_clear_confirm_title)

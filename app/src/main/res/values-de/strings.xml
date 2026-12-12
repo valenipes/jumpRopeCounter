@@ -97,6 +97,8 @@ Fang an zu springen!</string>
     <string name="calib_error">Fehler: %s</string>
     <string name="settings_clear_history">Verlauf löschen</string>
     <string name="settings_clear_history_subtitle">Alle gespeicherten Sitzungen löschen</string>
+    <string name="settings_sounds">Töne</string>
+    <string name="settings_sounds_desc">Countdown-Pieptöne vor der Aufnahme und Countdown-Ende im Timer-Modus. Standardmäßig aktiviert.</string>
     <string name="history_clear_confirm_title">Verlauf löschen?</string>
     <string name="history_clear_confirm_message">Diese Aktion löscht alle gespeicherten Sitzungen und kann nicht rückgängig gemacht werden. Die Kalibrierungseinstellungen bleiben erhalten.</string>
     <string name="history_clear_confirm_yes">Löschen</string>

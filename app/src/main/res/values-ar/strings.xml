@@ -97,6 +97,8 @@
     <string name="calib_error">خطأ: %s</string>
     <string name="settings_clear_history">مسح السجل</string>
     <string name="settings_clear_history_subtitle">حذف جميع الجلسات المحفوظة</string>
+    <string name="settings_sounds">الأصوات</string>
+    <string name="settings_sounds_desc">صوات الرنين قبل بدء التسجيل والعد التنازلية عند انتهاء التسجيل في وضع المؤقت. مفعّل افتراضيًا.</string>
     <string name="history_clear_confirm_title">هل تريد مسح السجل؟</string>
     <string name="history_clear_confirm_message">يؤدي هذا الإجراء إلى حذف جميع الجلسات المحفوظة ولا يمكن التراجع عنه. لا تتأثر إعدادات المعايرة.</string>
     <string name="history_clear_confirm_yes">مسح</string>

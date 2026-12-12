@@ -95,6 +95,11 @@ class MainFragment : Fragment() {
     // countdown tones: the "GO" signal does not falsify the jump count
     private val recordingAudioSource = MediaRecorder.AudioSource.DEFAULT
 
+    // Whether the countdown audio (beeps before recording and the
+    // end-of-recording countdown in timer mode) is enabled: loaded from
+    // SoundsManager when the fragment is created (Settings → Sounds)
+    private var soundsEnabled = true
+
     // Latch for the timer end-of-recording countdown: the last second for
     // which a beep has already been played (3, 2, 1) or the long tone has
     // already been played (0 = expired). Reset when a recording starts, so
@@ -121,6 +126,9 @@ class MainFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
+        // Load the "Sounds" setting (Settings → Sounds): when disabled,
+        // no countdown audio is played (beeps and "GO" tone)
+        soundsEnabled = SoundsManager.isEnabled(requireContext())
         return inflater.inflate(R.layout.fragment_main, container, false)
     }
 
@@ -260,9 +268,11 @@ class MainFragment : Fragment() {
      * the loudness (default 1.0). By default it does nothing when the delay
      * is 0 (no countdown before recording); pass [force] = true to play the
      * tone anyway (used by the timer end-of-recording countdown, which must
-     * sound even without a pre-recording delay). */
+     * sound even without a pre-recording delay). Does nothing when the
+     * "Sounds" setting is disabled (SoundsManager). */
     private fun playCountdownTone(durationMs: Int, frequencyHz: Double = TONE_HZ,
         smoothEnvelope: Boolean = false, volume: Double = 1.0, force: Boolean = false) {
+        if (!soundsEnabled) return
         if (delaySeconds <= 0 && !force) return
         val sampleRate = 8000
         // A single soft tone: one steady note, nothing chime-like

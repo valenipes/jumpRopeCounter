@@ -98,6 +98,8 @@
     <string name="calib_error">Errore: %s</string>
     <string name="settings_clear_history">Cancella storico</string>
     <string name="settings_clear_history_subtitle">Elimina tutte le sessioni salvate</string>
+    <string name="settings_sounds">Suoni</string>
+    <string name="settings_sounds_desc">Beep di countdown prima della registrazione e countdown di fine registrazione in modalità timer. Attivo per defecto.</string>
     <string name="history_clear_confirm_title">Cancellare lo storico?</string>
     <string name="history_clear_confirm_message">Questa azione elimina tutte le sessioni salvate e non può essere annullata. Le impostazioni di calibrazione non vengono toccate.</string>
     <string name="history_clear_confirm_yes">Cancella</string>

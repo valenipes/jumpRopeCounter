@@ -97,6 +97,8 @@ Zacznij skakać!</string>
     <string name="calib_error">Błąd: %s</string>
     <string name="settings_clear_history">Wyczyść historię</string>
     <string name="settings_clear_history_subtitle">Usuń wszystkie zapisane sesje</string>
+    <string name="settings_sounds">Dźwięki</string>
+    <string name="settings_sounds_desc">Piksy odliczania przed nagrywaniem i odliczanie końcowe w trybie timera. Domyślnie włączone.</string>
     <string name="history_clear_confirm_title">Wyczyścić historię?</string>
     <string name="history_clear_confirm_message">Ta akcja usuwa wszystkie zapisane sesje i nie można jej cofnąć. Ustawienia kalibracji nie zostają zmienione.</string>
     <string name="history_clear_confirm_yes">Wyczyść</string>

@@ -97,6 +97,8 @@
     <string name="calib_error">Ошибка: %s</string>
     <string name="settings_clear_history">Очистить историю</string>
     <string name="settings_clear_history_subtitle">Удалить все сохранённые сессии</string>
+    <string name="settings_sounds">Звуки</string>
+    <string name="settings_sounds_desc">Пиканьи обратного отсчёта перед записью и звуковой отсчёт в конце в режиме таймера. Включено по умолчанию.</string>
     <string name="history_clear_confirm_title">Очистить историю?</string>
     <string name="history_clear_confirm_message">Это действие удалит все сохранённые сессии и не может быть отменено. Настройки калибровки не затрагиваются.</string>
     <string name="history_clear_confirm_yes">Очистить</string>

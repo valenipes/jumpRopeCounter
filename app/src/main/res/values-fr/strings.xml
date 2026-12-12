@@ -96,6 +96,8 @@
     <string name="calib_error">Erreur : %s</string>
     <string name="settings_clear_history">Effacer l\'historique</string>
     <string name="settings_clear_history_subtitle">Supprimer toutes les sessions enregistrées</string>
+    <string name="settings_sounds">Sons</string>
+    <string name="settings_sounds_desc">Bip de compte à rebours avant l\'enregistrement et compte à rebours de fin en mode minuteur. Activé par défaut.</string>
     <string name="history_clear_confirm_title">Effacer l\'historique ?</string>
     <string name="history_clear_confirm_message">Cette action supprime toutes les sessions enregistrées et ne peut pas être annulée. Les réglages de calibrage ne sont pas touchés.</string>
     <string name="history_clear_confirm_yes">Effacer</string>

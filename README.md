@@ -14,6 +14,7 @@ Android app for counting rope jumps through microphone.
 - **Calibration**: 3 guided test recordings with known results automatically compute the best parameters for your environment (see the [Calibration](#calibration) section).
 - **Themes**: system default (phone's dynamic palette on Android 12+), dark and light. Colors come from theme attributes, never hard-coded.
 - **15 languages**: Italian, English, Spanish, 中文, हिन्दी, العربية, French, Russian, Portuguese, 日本語, German, Korean, Turkish, Polish, Dutch. Default is "system": the app follows the phone's language. 
+- **Sounds**: a switch in Settings enables or disables all the countdown audio (beeps before the recording starts and the end-of-recording countdown in timer mode). Enabled by default.
 
 ## Detection logic
 

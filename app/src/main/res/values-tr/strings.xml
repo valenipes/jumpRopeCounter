@@ -97,6 +97,8 @@ Zıplamaya başla!</string>
     <string name="calib_error">Hata: %s</string>
     <string name="settings_clear_history">Geçmişi temizle</string>
     <string name="settings_clear_history_subtitle">Kaydedilen tüm oturumları sil</string>
+    <string name="settings_sounds">Sesler</string>
+    <string name="settings_sounds_desc">Kaydettan önceki geri sayım sesleri ve zamanlayıcı modunda kaydın bitişindeki geri sayım sesi. Varsayılan olarak açık.</string>
     <string name="history_clear_confirm_title">Geçmiş temizlenecek mi?</string>
     <string name="history_clear_confirm_message">Bu işlem kaydedilen tüm oturumları siler ve geri alınamaz. Kalibrasyon ayarları etkilenmez.</string>
     <string name="history_clear_confirm_yes">Temizle</string>

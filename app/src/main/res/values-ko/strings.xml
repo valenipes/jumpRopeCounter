@@ -97,6 +97,8 @@
     <string name="calib_error">오류: %s</string>
     <string name="settings_clear_history">기록 삭제</string>
     <string name="settings_clear_history_subtitle">저장된 모든 세션 삭제</string>
+    <string name="settings_sounds">사운드</string>
+    <string name="settings_sounds_desc">녹음 전 카운트다운 비프음과 타이머 모드 녹음 종료 카운트다운 소리. 기본값은 활성화됨.</string>
     <string name="history_clear_confirm_title">기록을 삭제할까요?</string>
     <string name="history_clear_confirm_message">이 작업은 저장된 모든 세션을 삭제하며 되돌릴 수 없습니다. 보정 설정은 영향을 받지 않습니다.</string>
     <string name="history_clear_confirm_yes">삭제</string>

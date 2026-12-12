@@ -97,6 +97,8 @@
     <string name="calib_error">Error: %s</string>
     <string name="settings_clear_history">Borrar historial</string>
     <string name="settings_clear_history_subtitle">Eliminar todas las sesiones guardadas</string>
+    <string name="settings_sounds">Sonidos</string>
+    <string name="settings_sounds_desc">Pitidos de cuenta atrás antes de grabar y cuenta atrás al terminar la grabación en modo temporizador. Activado por defecto.</string>
     <string name="history_clear_confirm_title">¿Borrar el historial?</string>
     <string name="history_clear_confirm_message">Esta acción elimina todas las sesiones guardadas y no se puede deshacer. Los ajustes de calibración no se ven afectados.</string>
     <string name="history_clear_confirm_yes">Borrar</string>
