@@ -74,12 +74,14 @@ class MainFragment : Fragment() {
     // starts and a short beep on each of the last three seconds (only when
     // the delay is > 0). The tone is a single soft tone with a trapezoid
     // envelope: quick attack, steady hold, quick release, nothing harsh.
-    // The short beeps are the classic race-start "beep" (A4) and the long
-    // final tone is the race-start "GO" note (C5)
-    private val LONG_TONE_MS = 800
+    // The short beeps are the classic race-start "beep" (A4). The long final
+    // tone is the race-start "GO" signal: a high tone (A5) with a fast
+    // crescendo, louder and more piercing than the countdown beeps, like the
+    // starting signal of a timed race (start lights / electronic starter)
+    private val LONG_TONE_MS = 900
     private val SHORT_BEEP_MS = 200
     private val TONE_HZ = 440.0           // short beeps (3, 2, 1)
-    private val LONG_TONE_HZ = 523.25     // long tone at the end (GO)
+    private val LONG_TONE_HZ = 880.0      // long tone at the end (GO)
 
     private var audioAnalyzer: AudioAnalyzer? = null
     private var recordingThread: Thread? = null
@@ -238,9 +240,12 @@ class MainFragment : Fragment() {
         val twoPi = 2.0 * Math.PI
         for (i in 0 until totalSamples) {
             val phase = twoPi * frequencyHz * i / sampleRate
-            // Trapezoid envelope: ramps in, steady hold, ramps out (no click)
-            val fade = minOf(1.0, i.toDouble() / fadeSamples,
-                (totalSamples - i).toDouble() / fadeSamples)
+            // Trapezoid envelope: ramps in, steady hold, ramps out (no
+            // click). For the long "GO" tone the attack is a fast
+            // crescendo, so the tone rises sharply like a starting signal
+            val attack = minOf(1.0, i.toDouble() / fadeSamples)
+            val release = minOf(1.0, (totalSamples - i).toDouble() / fadeSamples)
+            val fade = attack * release
             samples[i] = (Math.sin(phase) * amplitude * fade * Short.MAX_VALUE).toInt().toShort()
         }
 
