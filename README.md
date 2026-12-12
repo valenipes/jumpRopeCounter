@@ -7,7 +7,7 @@ Android app for counting rope jumps through microphone.
 ## Features
 
 - **Counting**: analysis at the end of the recording (high-pass filter, noise-adaptive threshold, refractory period from autocorrelation, weak-jump recovery). Details in the [Detection logic](#detection-logic) section.
-- **Modes**: stopwatch (manual stop) or timer (auto stop when the chosen time expires).
+- **Modes**: stopwatch (manual stop) or timer (auto stop when the chosen time expires). In timer mode the last seconds sound too: soft beeps on the last three seconds and a high "GO" tone when the timer expires (the recording ends at the same moment; the tones are not recorded).
 - **Delay before recording**: a stopwatch button next to the record button shows the number of seconds to wait; tap it to choose 0–60 seconds, then press the record button and the app counts down before starting to record/count. During the countdown the number is shown large (like the final jump count) and a tone sounds: soft beeps on the last three seconds and a high tone when the countdown ends; the recording starts right after the final tone.
 - **Statistics**: 3 charts of the trend over time — jumps, jump time, speed — with record and totals.
 - **History**: sessions saved (jumps, date, duration, speed), with a configurable limit ("Sessions to remember", default 100, or "Never delete"), a "Clear history" action and **swipe to delete**: swipe an entry sideways to reveal the trash icon and release past the threshold to delete just that session.
